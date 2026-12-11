@@ -12,4 +12,37 @@
   \item \textbf{Yöntem seçimi.} Saçılım grafiğinde ilişki sürekli azalan fakat belirgin eğrisel ve iki uç gözleme duyarlı görünmektedir. Pearson mı Spearman mı önceliklidir?
 
   \textbf{Çözüm:} Araştırma hedefi tekdüze sıralı ilişkiyse Spearman daha uygundur; doğrusal biçim gerektirmez ve uç büyüklüklerin etkisini azaltır. Yine de grafik ve etkili gözlem incelemesi raporlanmalı, Spearman otomatik bir aykırı değer çözümü sayılmamalıdır.
+  \item \textbf{Bağlı sıralarla Spearman.} Dört öğrencinin uyku süreleri
+  $(5,6,6,8)$ saat ve aynı sıradaki kaygı puanları $(70,60,50,40)$'tır.
+  Spearman katsayısını bulun.
+
+  \textbf{Çözüm.} İki 6 değeri, 2. ve 3. sıranın ortalaması olan
+  $2{,}5$'i alır. Uyku sürelerinin sıraları $(1;2{,}5;2{,}5;4)$,
+  kaygı puanlarının sıraları $(4;3;2;1)$ olur. Bu sıra sütunlarının
+  Pearson korelasyonu $-4{,}5/\sqrt{4{,}5\cdot5}\approx-0{,}949$'dur.
+  Daha uzun uyku süresi genel olarak daha düşük kaygı sırasıyla birliktedir.
+
+  \item \textbf{Bir değişkeni kontrol etme.} Üç Pearson katsayısı
+  $r_{XY}=-0{,}60$, $r_{XZ}=0{,}50$ ve $r_{YZ}=-0{,}40$ olsun.
+  $Z$ kontrol edildiğinde $X$ ile $Y$ arasındaki kısmi korelasyonu bulun.
+
+  \textbf{Çözüm.}
+  \[
+    r_{XY\cdot Z}=
+    \frac{-0{,}60-0{,}50(-0{,}40)}
+    {\sqrt{(1-0{,}50^2)(1-(-0{,}40)^2)}}
+    \approx -0{,}504.
+  \]
+  İlişki negatif kalır ve mutlak değeri $0{,}60$'tan yaklaşık
+  $0{,}50$'ye düşer.
+
+  \item \textbf{Üç değişkeni kontrol etme.}
+  Tablo~\ref{tab:kismi-korelasyon-veri} için bir arkadaşınız yalnızca
+  kaygıyı üç kontrol değişkeniyle modelleyip kaygı artıklarını ham
+  uyku süresiyle korelasyona sokuyor. Kısmi korelasyonu nasıl elde eder?
+
+  \textbf{Çözüm.} Uyku süresi de aynı üç kontrol değişkeni ve aynı gözlemlerle
+  modellenir. İki modelin artıklarına Pearson korelasyonu uygulandığında
+  yaklaşık $-0{,}555$ bulunur. Yalnız bir değişkenden kontrol değişkenlerinin
+  açıkladığı kısmı çıkarmak yarı kısmi korelasyon verir.
 \end{enumerate}

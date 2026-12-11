@@ -41,3 +41,27 @@ kesitsel veri nedensel uyku etkisini göstermez.
 \textbf{Pekiştirme ve yanıt.} Üçüncü gözlemi çıkarmak yalnız duyarlılık
 karşılaştırmasıdır. Kayıt hatası veya önceden belirlenmiş bir dışlama gerekçesi
 yoksa gözlem sırf katsayı değiştiği için silinmemelidir.
+
+\subsection*{Spearman ve kısmi korelasyonu doğrulama}
+
+R'de Spearman için \texttt{cor()} fonksiyonunda yöntem seçilir.
+Kısmi korelasyon için ise \texttt{lm()} ile iki model kurulur ve
+\texttt{resid()} ile alınan artıklar korelasyona sokulur.
+
+\begin{lstlisting}[style=prismR]
+cor(c(5, 6, 7, 8, 9), c(72, 60, 64, 48, 55),
+    method = "spearman")
+
+veri <- data.frame(
+  uyku = c(7.5, 7.5, 5.5, 5.5, 7.5, 7.5, 7.5, 7.5),
+  kaygi = c(52, 50, 66, 64, 44, 54, 50, 60),
+  etkinlik = c(3, 3, 3, 3, 5, 5, 5, 5),
+  sinav = c(2, 2, 4, 4, 2, 2, 4, 4),
+  icecek = c(1, 3, 1, 3, 1, 3, 1, 3)
+)
+with(veri, cor(uyku, kaygi))
+cor(resid(lm(uyku ~ etkinlik, data = veri)),
+    resid(lm(kaygi ~ etkinlik, data = veri)))
+cor(resid(lm(uyku ~ etkinlik + sinav + icecek, data = veri)),
+    resid(lm(kaygi ~ etkinlik + sinav + icecek, data = veri)))
+\end{lstlisting}
