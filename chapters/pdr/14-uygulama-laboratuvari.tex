@@ -11,7 +11,7 @@ Bu bölümün sonunda okuyucu:
   \item varsayım incelemesini test sonucundan önce ve araştırma tasarımıyla birlikte yürütebilecek,
   \item aynı veri üzerinde farklı yöntemlerin neden farklı soruları yanıtlayabileceğini açıklayabilecek,
   \item etki büyüklüğü, güven aralığı ve $p$-değerini dengeli biçimde yorumlayabilecek,
-  \item Python ve SPSS ile yeniden üretilebilir bir analiz akışı kurabilecek,
+  \item Python, R ve SPSS ile yeniden üretilebilir bir analiz akışı kurabilecek,
   \item bulguları tablo, grafik, yöntem paragrafı ve ölçülü sonuç diliyle bütünleştirebilecektir.
 \end{itemize}
 \end{hedefler}
@@ -173,7 +173,8 @@ Son-test puanları nasıl dağılmaktadır? & Merkez, yayılım, biçim & Grafik
 Ortalama son-test puanı ne kadar hassastır? & Evren ortalaması & $t$ güven aralığı \\
 Öğrenciler uygulama sonrasında değişmiş midir? & Ortalama eşleştirilmiş fark & Eşleştirilmiş $t$ testi \\
 A ve B son-test ortalamaları farklı mıdır? & Bağımsız ortalama farkı & Welch $t$ testi \\
-Grupların ortalama değişimleri farklı mıdır? & Değişim farkı & Welch testi veya başlangıç ayarlı model \\
+Grupların ortalama değişimleri farklı mıdır? & Ortalama değişim farkı & Değişim puanlarında Welch testi \\
+Aynı ön-test puanında son-test ortalamaları farklı mıdır? & Başlangıç ayarlı son-test farkı & Son-testin ön-test ve grup ile regresyonu \\
 Saat ile son-test ilişkili midir? & Pearson korelasyonu & Saçılım grafiği ve korelasyon \\
 Saat son-test puanını ne ölçüde yordamaktadır? & Regresyon eğimi & Basit doğrusal regresyon \\
 \bottomrule
@@ -218,7 +219,7 @@ Son-test puanları için
 \[
 \bar x=59{,}50,
 \qquad s=5{,}90,
-\qquad Md=59{,}0,
+\qquad Md=60{,}0,
 \qquad \min=50,
 \qquad \max=70
 \]
@@ -236,8 +237,8 @@ Grup bazında son-test özetleri:
 \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
 Grup & Ort. & SS & Ort. & SS & Ort. & SS \\
 \midrule
-A & 54,13 & 6,36 & 61,25 & 6,43 & 7,13 & 0,83 \\
-B & 54,13 & 4,58 & 57,75 & 5,12 & 3,63 & 0,52 \\
+A & 54,13 & 6,17 & 61,25 & 6,43 & 7,13 & 0,83 \\
+B & 54,13 & 4,73 & 57,75 & 5,12 & 3,63 & 0,52 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -335,7 +336,8 @@ gerekir.
 \section{Bağımsız grupların son-test karşılaştırması}
 \index{Welch t testi@Welch $t$ testi}
 
-A grubunun son-test ortalaması 61,25, B grubunun 57,75'tir. Fark
+A grubunun son-test ortalaması 61,25, B grubunun 57,75'tir. Bölümde
+gruplar arası bütün farklar A eksi B yönünde yorumlanacaktır. Son-test farkı
 \[
 61{,}25-57{,}75=3{,}50
 \]
@@ -384,9 +386,12 @@ ayarlı regresyon veya ANCOVA'dır:
 \[
 \text{Son}=\beta_0+\beta_1\text{Ön}+\beta_2\text{Grup}+\varepsilon.
 \]
-Bu yapay veride ön-test son-testin çok güçlü yordayıcısıdır ve ayarlı grup
-farkı yine 3,50 puandır. Ancak değişim analizi ile ANCOVA her veri yapısında
-aynı sonucu vermez.
+A grubu referans seçilirse \texttt{Grup}=1 B grubunu gösterir. Bu durumda
+yazılımın grup katsayısı $-3{,}50$'dir ve B eksi A yönündedir. A eksi B
+yönünde ayarlı son-test farkı $+3{,}50$ puandır. Örnek veride iki grubun
+ön-test ortalaması aynı olduğu için ayarlı fark ile ham son-test farkı
+birbirine eşittir. Başlangıç ayarı ve değişim puanı analizinin hedefleri
+farklıdır.
 
 \begin{mistakebox}
 Son-test, değişim puanı ve ANCOVA arasından en küçük $p$-değerini veren yöntemi
@@ -501,10 +506,28 @@ ayrılmalıdır.
 \index{eksik veri}
 \index{seçici kayıp}
 
-Bu öğretim verisi eksiksizdir; gerçek projede bu durum seyrektir. Örneğin B
-grubundaki düşük son-test puanlı iki öğrenci izlem ölçümüne katılmasaydı grup
-ortalaması yapay biçimde yükselebilirdi. Eksiklik yalnız örneklem hacmini
-azaltmaz, sonuçla ilişkiliyse yanlılık da üretir.
+Bu öğretim verisi eksiksizdir. Seçici kaybın etkisini görmek için B grubunda
+en düşük iki son-test puanını alan 11 ve 15 numaralı öğrencilerin son-test
+puanlarını bir çalışma kopyasında eksik olarak işaretleyin. Ön-test
+puanları ve grup kodları kalsın. Son-test ortalamalarını geçerli puanlar
+üzerinden yeniden hesaplayın.
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Senaryo & B için geçerli $n$ & B ortalaması & A eksi B \\
+\midrule
+Tam veri & 8 & 57,75 & 3,50 \\
+İki son-test eksik & 6 & 60,00 & 1,25 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A grubunun ortalaması iki senaryoda da 61,25'tir. B'nin en düşük iki
+puanı eksik olduğunda, yalnız geçerli son-testleri kullanmak gözlenen grup
+farkını 2,25 puan azaltır. Bu senaryoda eksikliğin hangi puanlara bağlı
+olduğunu biliyoruz. Gerçek veride kayıp puanların değerleri gözlenmediği için
+aynı hesap bir duyarlılık senaryosu olarak raporlanır.
 
 Asgari raporlama:
 
@@ -521,6 +544,12 @@ standart hatayı bozar. Yöntem eksiklik mekanizması ve araştırma tasarımın
 seçilmelidir.
 
 \section{Yeniden üretilebilir Python analizi}
+\label{sec:lab-python}
+
+Bölümün öğrenci paketindeki \texttt{ornek-01/veri.csv} dosyasını kullanın.
+Python, R ve SPSS için veri dosyası aynıdır. Dosyada A grubu 1, B grubu
+2 olarak kodlanmıştır. Aşağıdaki iki Python kod parçasını sırasıyla,
+\texttt{veri.csv} dosyasının bulunduğu çalışma dizininde çalıştırın.
 
 \begin{lstlisting}
 import numpy as np
@@ -528,24 +557,17 @@ import pandas as pd
 from scipy import stats
 import statsmodels.formula.api as smf
 
-veri = pd.DataFrame({
-    "id": range(1, 17),
-    "grup": ["A"] * 8 + ["B"] * 8,
-    "on": [52,48,61,55,58,46,63,50,
-           54,57,49,60,51,56,47,59],
-    "son": [60,54,68,63,65,52,70,58,
-            57,61,52,64,55,60,50,63],
-    "saat": [5,3,7,6,6,2,8,4,
-             4,5,3,7,3,5,2,6]
-})
+veri = pd.read_csv("veri.csv")
 
 # Veri kalite kontrolleri
-assert veri["id"].is_unique
-assert veri["grup"].isin(["A", "B"]).all()
+assert veri.columns.tolist() == ["id", "grup", "on", "son", "saat"]
+assert sorted(veri["id"]) == list(range(1, 17))
+assert veri["grup"].value_counts().to_dict() == {1: 8, 2: 8}
 assert veri[["on", "son"]].apply(
     lambda x: x.between(0, 100)).all().all()
 assert veri["saat"].between(0, 40).all()
 print(veri.isna().sum())
+veri["grup"] = veri["grup"].map({1: "A", 2: "B"})
 
 # Turetilmis degisken
 veri["degisim"] = veri["son"] - veri["on"]
@@ -562,6 +584,9 @@ esli = stats.ttest_rel(veri["son"], veri["on"])
 A = veri.loc[veri["grup"] == "A", "son"]
 B = veri.loc[veri["grup"] == "B", "son"]
 welch = stats.ttest_ind(A, B, equal_var=False)
+degisim_A = veri.loc[veri["grup"] == "A", "degisim"]
+degisim_B = veri.loc[veri["grup"] == "B", "degisim"]
+welch_degisim = stats.ttest_ind(degisim_A, degisim_B, equal_var=False)
 korelasyon = stats.pearsonr(veri["saat"], veri["son"])
 
 # Regresyon ve baslangic ayarli model
@@ -570,12 +595,17 @@ ayarli = smf.ols("son ~ on + C(grup)", data=veri).fit()
 
 # Kesin kategorik analiz
 veri["yuksek_artis"] = veri["degisim"] >= 7
-tablo = pd.crosstab(veri["grup"], veri["yuksek_artis"])
+tablo = pd.crosstab(veri["grup"], veri["yuksek_artis"]).reindex(
+    index=["A", "B"], columns=[True, False], fill_value=0
+)
 fisher = stats.fisher_exact(tablo.to_numpy())
 
 print("Yuzde 95 GA:", ga)
 print("Eslestirilmis test:", esli)
 print("Welch testi:", welch)
+print("Welch degisim testi:", welch_degisim)
+print("Welch son-test GA:", welch.confidence_interval())
+print("Welch degisim GA:", welch_degisim.confidence_interval())
 print("Korelasyon:", korelasyon)
 print(basit.summary())
 print(ayarli.summary())
@@ -625,6 +655,12 @@ Grafikler elle düzenlenip veriyle bağı koparılmamalı; mümkün olduğunca k
 yeniden üretilebilmelidir.
 
 \section{SPSS işlem ve doğrulama haritası}
+
+Küçük öğretim verisini yeniden üretmek için öğrenci paketindeki
+\texttt{analiz.sps.txt} dosyasını \texttt{veri.csv} ile aynı çalışma
+dizininden çalıştırın. Welch sonucu için SPSS tablosunda eşit varyans
+varsayımının kullanılmadığı satırı okuyun. Ayarlı modelde B katsayısı
+negatif çıkıyorsa tabloda A'nın referans grup olduğunu doğrulayın.
 
 \begin{description}
   \item[Veri denetimi] Analyze $>$ Descriptive Statistics $>$ Frequencies / Explore
@@ -1013,7 +1049,7 @@ kanıtı olarak kullanılmaz.
 \renewcommand{\labelenumi}{\textbf{\Alph{enumi}.}}
   \item \textbf{Hatırla:} Soru--tasarım--veri--yöntem--yorum zincirindeki her aşamanın görevini açıklayın.
   \item \textbf{Denetle:} Veri seti için en az sekiz otomatik veya görsel kalite kontrolü yazın.
-  \item \textbf{Eşleştir:} Yedi araştırma sorusunun her birini hedef büyüklük ve uygun yöntemle eşleştirin.
+  \item \textbf{Eşleştir:} Sekiz araştırma sorusunun her birini hedef büyüklük ve uygun yöntemle eşleştirin.
   \item \textbf{Betimle:} Son-test puanlarını merkez, yayılım, biçim ve olağandışı gözlemler açısından özetleyin.
   \item \textbf{Aralık:} Son-test ortalamasının güven aralığını hesaplayıp doğru ve yanlış birer yorum yazın.
   \item \textbf{Eşleştirilmiş analiz:} Farkın yönünü, tahminini, güven aralığını ve $d_z$ değerini yorumlayın.
