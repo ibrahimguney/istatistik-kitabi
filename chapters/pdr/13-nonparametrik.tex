@@ -244,19 +244,25 @@ Yüz yüze & 10 & 8,0 & 7,0--8,75 \\
 \end{tabular}
 \end{table}
 
-Yazılımın birinci grup için verdiği istatistik $U=88{,}5$ ve iki yönlü
-$p=0{,}004$'tür. $U$'nun hangi grup için ve büyük ya da küçük sürüm olarak
-raporlandığı yazılıma göre değişebilir; $p$-değeri ve grup sıralarıyla birlikte
-okunmalıdır.
+Yirmi puanı birlikte küçükten büyüğe sıralayın. Eşit puanlara ortalama sıra
+verince yüz yüze grubun sıra toplamı $R_1=143{,}5$ olur. Bu grubun gözlem
+sayısı $n_1=10$ olduğundan
+\[
+U_1=R_1-\frac{n_1(n_1+1)}2=143{,}5-55=88{,}5.
+\]
+Bağ düzeltmeli normal yaklaşım ve süreklilik düzeltmesiyle iki yönlü
+$p\approx0{,}00354$ bulunur. Bazı yazılımlar iki grubun $U$ değerlerinden
+küçük olanı, bu örnekte $100-88{,}5=11{,}5$'i raporlar. Etki hesabında
+yüz yüze grubun yönündeki $U_1$ kullanılır.
 
 Üstünlük olasılığı tahmini
 \[
 \hat\theta=\frac{U}{n_1n_2}
 =\frac{88{,}5}{100}=0{,}885
 \]
-olur. Bağların yarısı paylaştırıldığında yüz yüze gruptan rastgele seçilen bir
-öğrencinin çevrim içi gruptakinden daha yüksek hazır oluş puanı alma olasılığı
-yaklaşık yüzde 88,5'tir.
+olur. Olası 100 gruplar arası çiftin 83'ünde yüz yüze grubun puanı daha
+yüksektir ve 11 çiftte puanlar eşittir. Üstünlük olasılığı tahmini eşitliklere
+yarım ağırlık verir: $(83+11/2)/100=0{,}885$.
 
 Sıra-biserial etki büyüklüğü
 \[
@@ -318,10 +324,13 @@ karşılaştırılır. Sıfır hipotezi, fark dağılımının sıfır çevresin
 olmasıdır.
 
 Örnekte fark medyanı $-3$'tür. Pozitif sıra toplamı 2, negatif sıra toplamı
-76 ve yazılımın küçük toplam olarak verdiği istatistik $W=2$'dir. İki yönlü
-kesin sonuç
+76 ve yazılımın küçük toplam olarak verdiği istatistik $W=2$'dir. Mutlak
+farkı 1 olan üç gözlem 1., 2. ve 3. sırayı paylaşır. Tek pozitif fark da bu
+üç gözlemden biri olduğundan pozitif sıra toplamı 2'dir. Gözlenen ortalama
+sıralar sabit tutularak $2^{12}=4096$ olası işaret ataması sayıldığında iki
+yönlü koşullu kesin sonuç
 \[
-p=0{,}002
+p=\frac{8}{4096}\approx0{,}00195
 \]
 olarak bulunur. Son-test puanları çoğunlukla ön-testten düşüktür.
 
@@ -397,8 +406,10 @@ yerine bağlam ve güven aralığı tercih edilmelidir.
 
 Anlamlı Kruskal--Wallis sonucu farkın yerini göstermez. Dunn testi veya ikili
 Mann--Whitney testleri çoklu karşılaştırma düzeltmesiyle kullanılabilir.
-Örnekte ham ikili $p$-değerleri yaklaşık 0,0010, 0,0002 ve 0,0029'dur. Holm
-düzeltmesinden sonra üç fark da yüzde 5 aile düzeyinde belirgin kalmaktadır.
+Üç program örneğinde ikili Mann--Whitney testleri için ham $p$-değerleri
+A--B, A--C ve B--C sırasıyla yaklaşık 0,00103, 0,00016 ve 0,00285'tir.
+Holm düzeltmesinden sonra yaklaşık 0,00207, 0,00048 ve 0,00285 bulunur.
+Üç fark da yüzde 5 aile düzeyinde belirgindir.
 
 Yalnız genel test anlamlı diye düzeltmesiz bütün ikilileri sınamak yanlış
 pozitif oranını yükseltir. Karşılaştırmalar veri görülmeden önce planlanmışsa
@@ -506,19 +517,24 @@ kaldırmaz. Uç değer veri girişi hatası, farklı bir alt grup veya gerçek v
 \begin{lstlisting}
 import numpy as np
 from scipy import stats
+from statsmodels.stats.multitest import multipletests
 
 # Iki bagimsiz grup
 yuz_yuze = np.array([7,8,6,9,7,8,10,6,9,8])
 cevrim_ici = np.array([4,6,5,7,5,6,4,8,5,6])
 mw = stats.mannwhitneyu(
-    yuz_yuze, cevrim_ici, alternative="two-sided"
+    yuz_yuze, cevrim_ici, alternative="two-sided",
+    method="asymptotic", use_continuity=True,
 )
 ustunluk = mw.statistic / (len(yuz_yuze) * len(cevrim_ici))
 rank_biserial = 2 * ustunluk - 1
 
 # Eslestirilmis farklar
 fark = np.array([-4,-1,-4,-2,-3,-1,-3,-4,1,-5,-2,-4])
-wilcoxon = stats.wilcoxon(fark, alternative="two-sided")
+wilcoxon = stats.wilcoxon(
+    fark, alternative="two-sided",
+    method=stats.PermutationMethod(n_resamples=np.inf),
+)
 isaret = stats.binomtest(
     k=(fark > 0).sum(), n=(fark != 0).sum(), p=0.5
 )
@@ -530,18 +546,29 @@ C = np.array([4,5,6,3,5,4,6,4,5,3])
 kw = stats.kruskal(A, B, C)
 epsilon2 = (kw.statistic - 3 + 1) / (30 - 3)
 
+ciftler = [(A, B), (A, C), (B, C)]
+ham_p = [
+    stats.mannwhitneyu(grup1, grup2, alternative="two-sided",
+                       method="asymptotic", use_continuity=True).pvalue
+    for grup1, grup2 in ciftler
+]
+holm_p = multipletests(ham_p, method="holm")[1]
+
 print("Mann-Whitney:", mw)
 print("Ustunluk ve sıra-biserial:", ustunluk, rank_biserial)
 print("Wilcoxon:", wilcoxon)
 print("Isaret testi:", isaret)
 print("Kruskal-Wallis:", kw)
 print("Epsilon-kare:", epsilon2)
+for etiket, ham, duzeltilmis in zip(("A-B", "A-C", "B-C"), ham_p, holm_p):
+    print(etiket, ham, duzeltilmis)
 \end{lstlisting}
 
-Yazılım sürümüne göre kesin ve asimptotik yöntemin varsayılanı değişebilir.
-Bağlı sıralar, sıfır farklar ve alternatif hipotez seçeneği kontrol edilmelidir.
-İkili Kruskal--Wallis takipleri için düzeltilmiş $p$-değerleri ayrıca
-hesaplanmalıdır.
+Kodda Mann--Whitney için bağlı sıraları hesaba katan asimptotik yöntem ve
+süreklilik düzeltmesi, Wilcoxon için ise bütün işaret atamalarını sayan
+permütasyon yöntemi açıkça seçilmiştir.
+İkili takip karşılaştırmalarında her ham $p$-değeriyle birlikte Holm
+düzeltilmiş değer yazdırılır.
 
 \section{SPSS ile uygulama ve çıktı okuma}
 
@@ -574,7 +601,8 @@ Yalnız ``Sig.'' hücresini raporlamayın.
 \subsection*{Wilcoxon}
 
 ``Son-test eksi ön-test farklarının medyanı $-3$ puandır. Son-test puanları
-çoğunlukla daha düşüktür, $W=2$, kesin $p=0{,}002$,
+çoğunlukla daha düşüktür, $W=2$, işaret permütasyonuna dayalı kesin
+$p\approx0{,}00195$,
 $r_{rb}=-0{,}949$. Fark yönü sonra eksi önce olarak tanımlanmıştır.''
 
 \subsection*{Kruskal--Wallis}
