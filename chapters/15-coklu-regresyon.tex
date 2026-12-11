@@ -22,8 +22,9 @@ hatırlanmalıdır.
 neden değişebilir? ``Kontrol etmek'' ile nedensel etkiyi kanıtlamayı ayırın.
 \end{hazirlik}
 
-Basit regresyon eğimi, $R^2$ ve artık tanıları Bölüm~\ref{ch:correlation-regression}'de
-verilmiştir. Bu bölüm aynı yapıyı birden fazla açıklayıcı değişkene genişletir.
+Basit regresyon eğimi, $R^2$ ve artık tanıları
+Bölüm~\ref{ch:simple-regression}'te verilmiştir. Bu bölüm aynı yapıyı birden
+fazla açıklayıcı değişkene genişletir.
 
 \section{Neden birden fazla açıklayıcı değişken?}
 
@@ -134,8 +135,9 @@ noktasını değiştirir.
 R^2=1-\frac{\SSE}{\SST}
 \]
 yanıt değişkenliğinin model tarafından açıklanan oranını gösterir. Modele yeni
-bir değişken eklendiğinde $R^2$ azalmaz; değişken yararsız olsa bile küçük bir
-artış gösterebilir. Bu nedenle model karmaşıklığını dikkate alan düzeltilmiş
+bir değişken eklendiğinde, modeller aynı gözlemler üzerinde en küçük
+karelerle kurulmuşsa $R^2$ azalmaz. Yararsız bir değişken bile uyumu örneklem
+içinde bir miktar artırabilir. Bu nedenle model karmaşıklığını dikkate alan düzeltilmiş
 katsayı da raporlanır:
 \[
 R^2_{\mathrm{düz}}
@@ -150,6 +152,26 @@ H_0:\beta_1=\beta_2=\cdots=\beta_K=0
 hipotezini sınar. Anlamlı genel test, en az bir açıklayıcının doğrusal bilgi
 taşıdığını gösterir; hangi değişkenlerin önemli olduğunu veya modelin nedensel
 olduğunu tek başına belirtmez.
+
+\subsection{İç içe modelleri karşılaştırma}
+\label{sec:multiple-nested-models}
+
+Azaltılmış modelin bütün terimleri geniş modelde de bulunuyorsa iki model
+\textbf{iç içedir}. Örneğin bir ilk model çalışma süresini, geniş model
+çalışma süresiyle birlikte devamsızlık ve önceki başarıyı içersin. Kısmi
+\Fstat testi, eklenen terimlerin katsayılarının birlikte sıfır olup olmadığını
+sınar.
+
+İki model aynı yanıtı, aynı gözlem satırlarını ve birer sabit terimi
+kullanmalıdır. Geniş modelde sabit dışında $K_B$ katsayı, iki model arasında
+$q$ katsayı farkı ve $n$ gözlem varsa, klasik en küçük kareler varsayımları
+altında test istatistiği
+\[
+F=\frac{(\SSE_A-\SSE_B)/q}{\SSE_B/(n-K_B-1)}
+\]
+olur. Burada $A$ azaltılmış, $B$ geniş modeldir. Testin serbestlik
+dereceleri $q$ ve $n-K_B-1$'dir. Eklenen değişkenlerde eksik değer varsa,
+iki modeli de geniş model için geçerli aynı satırlarda kurun.
 
 \section{Çoklu bağlantı}
 \label{sec:multicollinearity}
@@ -190,8 +212,9 @@ incelenir.
 
 \section{Gerçek veri uygulaması: okul bölgesi başarısı}
 
-STAR98 verisindeki 303 okul bölgesi için yanıt, ulusal matematik medyanının
-üzerindeki öğrencilerin yüzdesidir. Açıklayıcılar düşük gelirli öğrenci
+STAR98 dosyasındaki 303 bölge kaydı için yanıt, ulusal matematik medyanının
+üzerinde puan alanların iki sonuç kategorisinin toplamı içindeki yüzdesidir.
+Bu doğrusal regresyonda her bölge kaydı eşit ağırlık alır. Açıklayıcılar düşük gelirli öğrenci
 yüzdesi, öğrenci--öğretmen oranı, öğretmen deneyimi, öğrenci başına harcama ve
 üniversite hazırlık dersi alanların yüzdesidir. Veri setinin özgün açıklaması
 için bkz. \citet{gill2001}.
@@ -227,6 +250,25 @@ $-0{,}685$ olmuştur. Katsayının bir miktar değişmesi diğer okul özellikle
 ortak bilginin ayrıldığını gösterir. Bu gözlemsel ve bölge düzeyindeki model,
 tek bir öğrencinin gelirinin puan üzerindeki nedensel etkisi gibi
 yorumlanamaz.
+
+\subsection*{Dört okul özelliğinin ortak katkısı}
+
+İlk model yalnız düşük gelir oranını içerir. Geniş model, öğrenci--öğretmen
+oranını, öğretmen deneyimini, harcamayı ve üniversite hazırlık oranını ekler.
+Her iki model aynı 303 kayıtta kurulduğunda
+\[
+R_A^2=0{,}69085,\qquad R_B^2=0{,}72387,\qquad
+\Delta R^2=0{,}03302.
+\]
+Artık kareler toplamları sırasıyla 31\,690,34 ve 28\,305,40'tır.
+Bölüm~\ref{sec:multiple-nested-models}'deki formül uygulanırsa
+\[
+F=\frac{(31\,690{,}34-28\,305{,}40)/4}{28\,305{,}40/297}
+\approx8{,}88.
+\]
+$F(4,297)$ için $p<0{,}001$ bulunur. Klasik model varsayımları altında
+eklenen dört değişkenin birlikte doğrusal katkısı vardır. Örneklem içinde
+açıklanan varyans oranı yaklaşık 3,30 yüzde puan artmıştır.
 
 VIF değerleri 1,27 ile 1,73 arasındadır; bu açıklayıcı kümesinde ciddi bir
 çoklu bağlantı işareti görülmemektedir. Bununla birlikte düşük VIF, modelin
@@ -264,10 +306,15 @@ predictors = [
 ]
 y = 100 * data["above_median_rate"]
 X = sm.add_constant(data[predictors])
-model = sm.OLS(y, X).fit()
+model = sm.OLS(y, X, missing="raise").fit()
+azaltilmis = sm.OLS(
+    y, X[["const", "low_income_pct"]], missing="raise"
+).fit()
 
 print(model.summary())
 print(model.conf_int())
+print("R2 farki:", model.rsquared - azaltilmis.rsquared)
+print("Kismi F, p, pay sd:", model.compare_f_test(azaltilmis))
 
 for index, name in enumerate(predictors, start=1):
     vif = variance_inflation_factor(X.to_numpy(), index)
@@ -279,6 +326,24 @@ formülü, veri hazırlama adımları ve kullanılan değişkenler sonuçlarla b
 saklanmalıdır. Bu uygulamada kullanılan statsmodels altyapısı için bkz.
 \citet{seabold2010}.
 \end{softwarebox}
+
+\subsection*{SPSS'te iki bloklu karşılaştırma}
+
+STAR98 temiz CSV dosyasını SPSS'e alın ve bu örnekteki altı değişkenin
+sayısal okunduğunu doğrulayın. İlk blok düşük gelir oranını, ikinci blok dört
+ek açıklayıcıyı içerir. Sonuç tablosunda ikinci modelin \emph{R Square Change}
+değeri yaklaşık 0,033, \emph{F Change} değeri 8,88 olmalıdır.
+
+\begin{lstlisting}[style=prismSPSS]
+COMPUTE basari_yuzde = 100 * above_median_rate.
+REGRESSION
+ /MISSING LISTWISE
+ /STATISTICS COEFF R ANOVA CHANGE
+ /DEPENDENT basari_yuzde
+ /METHOD=ENTER low_income_pct
+ /METHOD=ENTER pupil_teacher_ratio teacher_experience_years
+               spending_per_pupil_thousands college_prep_pct.
+\end{lstlisting}
 
 \begin{assumptionbox}
 Regresyon katsayısı ancak modele alınan diğer açıklayıcılar sabitken yorumlanır.
@@ -378,7 +443,13 @@ olur. Çevrim içi eksi yüz yüze grup farkı çalışma süresine bağlıdır:
 \]
 $X=4$ için fark $-3+1{,}5(4)=3$ puandır. Etkileşim bulunduğu için ``çevrim
 içi öğretimin genel etkisi $-3$ puandır'' denemez; $-3$ yalnız $X=0$
-düzeyindeki grup farkıdır.
+düzeyindeki grup farkıdır. Grup farkını dört saat üzerinden okumak
+istersek $X_c=X-4$ tanımlayıp $X=X_c+4$ yazabiliriz:
+\[
+\hat Y=58+2X_c+3Z+1{,}5X_cZ.
+\]
+Bu yazımda $Z$ katsayısı dört saatteki 3 puanlık farkı gösterir.
+Her iki yazım aynı öğrenciler için aynı puanları tahmin eder.
 
 \subsection*{Problem 5: Düzeltilmiş açıklanan varyans}
 
@@ -416,6 +487,21 @@ Güven aralığının tamamı negatiftir. VIF değerleri bu değişken kümesind
 çoklu bağlantı işareti vermemektedir. Buna rağmen model bölge düzeyinde ve
 gözlemseldir; bireysel öğrenciler veya nedensel etkiler hakkında doğrudan
 sonuç çıkarılamaz.
+
+\subsection*{Problem 7: İki iç içe modeli karşılaştırma}
+
+Bir araştırmada aynı 50 öğrenciye ait verilerle iki model kurulmuştur.
+İlk modelde bir, geniş modelde üç açıklayıcı vardır. Artık kareler
+toplamları sırasıyla 460 ve 368'dir. İki ek açıklayıcıyı birlikte sınayın.
+
+\textbf{Çözüm.} Pay serbestlik derecesi $q=3-1=2$, payda serbestlik
+derecesi $50-3-1=46$'dır. Artık kareler toplamındaki düşüş 92'dir.
+\[
+F=\frac{(460-368)/2}{368/46}=\frac{46}{8}=5{,}75.
+\]
+$F(2,46)$ dağılımına göre $p\approx0{,}006$. Klasik model varsayımları
+altında iki ek katsayının birden sıfır olduğu hipotezine karşı kanıt vardır.
+Bu test hangi katsayının farklı olduğunu tek başına söylemez.
 
 \input{chapters/r/multiple}
 
