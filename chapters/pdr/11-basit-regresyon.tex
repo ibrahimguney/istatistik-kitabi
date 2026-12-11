@@ -170,6 +170,24 @@ b_0=\bar Y-b_1\bar X
 \]
 biçimindedir. Uydurulan doğru $(\bar X,\bar Y)$ noktasından geçer.
 
+\subsection*{Uyku--kaygı doğrusunu adım adım kurma}
+
+Yirmi öğrenci için ortalama uyku süresi $\bar X=6{,}67$ saat,
+ortalama kaygı puanı $\bar Y=56{,}30$'dur.
+\begin{enumerate}
+  \item Uyku sürelerinin ortalamadan kareli sapmalarını toplayın.
+  $S_{XX}=\sum (X_i-\bar X)^2=23{,}722$ olur.
+  \item Uyku ve kaygının kendi ortalamalarından sapmalarını her öğrenci
+  için çarpıp toplayın. $S_{XY}=\sum(X_i-\bar X)(Y_i-\bar Y)=-118{,}22$ olur.
+  \item Eğim $b_1=S_{XY}/S_{XX}\approx-4{,}9836$, kesme terimi
+  $b_0=\bar Y-b_1\bar X\approx89{,}5403$ bulunur.
+\end{enumerate}
+
+Yedi saat uyuyan öğrencinin gözlenen puanı 62'dir. Doğru üzerindeki
+uydurulan değer yaklaşık 54,66, artık ise $62-54{,}66\approx7{,}34$
+puandır. Pozitif artık, bu öğrencinin puanının model tahmininden yaklaşık
+7,34 puan yüksek olduğunu gösterir.
+
 Kesme terimli en küçük kareler modelinde artıkların toplamı sıfırdır ve
 uydurulan değerlerin ortalaması gözlenen Y ortalamasına eşittir. Bu cebirsel
 özellikler modelin doğru veya nedensel olduğunu garanti etmez.
@@ -321,21 +339,33 @@ Birden fazla açıklayıcılı modelde genel $F$ testi bütün eğimlerin birlik
 sıfır olup olmadığını değerlendirir.
 
 \section{Uydurulan değer, güven aralığı ve tahmin aralığı}
+\label{sec:simple-regression-intervals}
 \index{güven aralığı!ortalama yanıt}
 \index{tahmin aralığı!bireysel}
 
 Yedi saat uyku için uydurulan ortalama kaygı puanı
 \[
-\hat Y=89{,}54-4{,}98(7)=54{,}66
+\hat Y\approx89{,}5403-4{,}9836(7)\approx54{,}66
 \]
 olur. Bu nokta tahmini iki farklı belirsizlik sorusuna yol açar.
+Hesaplamada $s_e$, artık standart hatasıdır. $x_0$ tahmin istenen uyku
+süresi olmak üzere iki aralıkta kullanılan ortak terim
+\[
+h_0=\frac{1}{n}+\frac{(x_0-\bar X)^2}{S_{XX}}
+\]
+olarak hesaplanır. $x_0=7$ için
+$h_0=1/20+(7-6{,}67)^2/23{,}722\approx0{,}05459$,
+$s_e\approx7{,}9339$ ve yüzde 95 için
+$t^*=t_{0{,}975;\,18}\approx2{,}101$'dir.
 
 \subsection{Ortalama yanıt için güven aralığı}
 
 Yedi saat uyuyan bütün benzer öğrencilerin ortalama kaygı puanı için yüzde 95
 güven aralığı yaklaşık
 \[
-[50{,}76;\ 58{,}55]
+\hat Y_0\pm t^*s_e\sqrt{h_0}
+\approx54{,}6554\pm3{,}8945
+\quad\Longrightarrow\quad[50{,}76;\ 58{,}55]
 \]
 olarak bulunur. Bu aralık regresyon doğrusunun $X=7$ noktasındaki ortalama
 konum belirsizliğini gösterir.
@@ -345,7 +375,9 @@ konum belirsizliğini gösterir.
 Yedi saat uyuyan yeni bir öğrencinin puanı için yüzde 95 tahmin aralığı
 yaklaşık
 \[
-[37{,}54;\ 71{,}77]
+\hat Y_0\pm t^*s_e\sqrt{1+h_0}
+\approx54{,}6554\pm17{,}1174
+\quad\Longrightarrow\quad[37{,}54;\ 71{,}77]
 \]
 olur. Bireysel öğrencilerin ortalama çizgi çevresindeki doğal değişkenliğini de
 içerdiği için tahmin aralığı her zaman ortalama güven aralığından geniştir.
@@ -631,6 +663,9 @@ aralığını verir. İki aralık birbirinin yerine raporlanmamalıdır.
   \item \textbf{Statistics} bölümünde tahminler, model uyumu ve güven aralıklarını seçin.
   \item \textbf{Plots} bölümünde standartlaştırılmış artıklarla uydurulan değer grafiği ve normal P--P grafiği oluşturun.
   \item \textbf{Save} bölümünde uydurulan değerler, artıklar, Cook uzaklığı ve kaldıraç ölçülerini gerektiğinde kaydedin.
+  \item Aynı bölümde \textbf{Prediction Intervals} altında \textbf{Mean} ve
+  \textbf{Individual} seçeneklerini yüzde 95 düzeyinde işaretleyin.
+  Veri görünümünde uyku süresi 7 olan satırın iki aralığını okuyun.
   \item Model Summary, ANOVA ve Coefficients tablolarını tanı grafikleriyle birlikte okuyun.
 \end{enumerate}
 

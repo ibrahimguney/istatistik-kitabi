@@ -12,4 +12,23 @@
   \item \textbf{İki aralığı ayırma.} $X=6$ için ortalama yanıt güven aralığı $[45;51]$, bireysel tahmin aralığı $[32;64]$ bulunmuştur. Farkı açıklayın.
 
   \textbf{Çözüm:} İlk aralık, $X=6$ olan birimlerin evren ortalamasını hedefler. İkinci aralık yeni tek bir bireyin doğal artık değişkenliğini de içerir; bu nedenle daha geniştir. Tek öğrencinin puanı ortalama güven aralığıyla değerlendirilmemelidir.
+  \item \textbf{Aralıkları adım adım hesaplama.} Yirmi öğrencili
+  uyku--kaygı örneğinde $x_0=\bar X=6{,}67$ için nokta tahminini,
+  yüzde 95 ortalama güven aralığını ve yüzde 95 bireysel tahmin aralığını
+  bulun. Bölüm~\ref{sec:simple-regression-intervals}'deki formüllerde
+  $s_e\approx7{,}9339$ ve $t^*\approx2{,}101$ kullanın.
+
+  \textbf{Çözüm.} Doğru $(\bar X,\bar Y)$ noktasından geçtiği için
+  tahmin $\hat Y_0=\bar Y=56{,}30$'dur. $x_0-\bar X=0$ olduğundan
+  $h_0=1/20=0{,}05$ bulunur.
+  \begin{align*}
+    \text{Ortalama için} \quad
+    56{,}30\pm2{,}101(7{,}9339)\sqrt{0{,}05}
+    &\approx[52{,}57;\,60{,}03],\\
+    \text{Yeni öğrenci için} \quad
+    56{,}30\pm2{,}101(7{,}9339)\sqrt{1{,}05}
+    &\approx[39{,}22;\,73{,}38].
+  \end{align*}
+  İki aralık da aynı nokta tahminini merkez alır. İkinci aralığın
+  hesabındaki $1$, bireysel artık değişkenliğini hesaba katar.
 \end{enumerate}
