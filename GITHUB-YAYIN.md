@@ -15,8 +15,7 @@ açın. Terminali açılmış proje klasöründe çalıştırın.
 GitHub'a göndermeden önce aşağıdaki büyük veya üretilmiş dosyaları proje
 klasöründen çıkarın ya da `.gitignore` içine ekleyin:
 
-- `Mist.zip`
-- `Tist.zip`
+- `Mist.zip` ve `Tist.zip` ([kaynak arşivi](https://github.com/ibrahimguney/istatistik-kitabi/tree/arsiv/birlesim-oncesi-kaynaklar-2026-12-12))
 - `main.pdf` ve diğer derlenmiş PDF'ler
 - `build/`
 - LaTeX geçici dosyaları (`*.aux`, `*.log`, `*.toc`, `*.out` vb.)

@@ -67,7 +67,7 @@ dosyalarının GitHub Releases üzerinden yayımlanması önerilir.
 - `appendix/`, `backmatter/`: ekler, sözlük, kaynakça ve kapak
 - `companion/`: veri, kod, SPSS dosyaları ve bölüm paketleri
 - `assets/`: kitapta kullanılan görseller ve kurumsal logo
-- `sources/`: önceki kitap projelerinden korunan düzenlenebilir kaynaklar
+- [Önceki kaynaklar ve Prism ekleri](https://github.com/ibrahimguney/istatistik-kitabi/tree/arsiv/birlesim-oncesi-kaynaklar-2026-12-12): `sources/Temel-istatistik/`, `prism-uploads/`, `Mist.zip` ve `Tist.zip` arşiv dalında bulunur.
 
 ## Eşlikçi uygulamalar
 

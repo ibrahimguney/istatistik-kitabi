@@ -1,8 +1,9 @@
 # IMO301–PDR209 birleşik kitap haritası
 
 Bu dosya birleşik kitapta hangi konu için hangi ana kaynağın seçildiğini
-gösterir. Özgün arşivler `Mist.zip` ve `Tist.zip`, açılmış Tist kaynakları ise
-`sources/Temel-istatistik/` altında korunur.
+gösterir. Özgün arşivler [Mist.zip](https://github.com/ibrahimguney/istatistik-kitabi/blob/c73efde608e85b41ad2ec7c991bbb82c865127b1/Mist.zip) ve
+[Tist.zip](https://github.com/ibrahimguney/istatistik-kitabi/blob/c73efde608e85b41ad2ec7c991bbb82c865127b1/Tist.zip) ile açılmış [Temel İstatistik kaynakları](https://github.com/ibrahimguney/istatistik-kitabi/tree/c73efde608e85b41ad2ec7c991bbb82c865127b1/sources/Temel-istatistik)
+arşiv dalında bulunur.
 
 | Birleşik bölüm | Ana kaynak | Birleştirme kararı |
 | --- | --- | --- |
@@ -27,6 +28,4 @@ gösterir. Özgün arşivler `Mist.zip` ve `Tist.zip`, açılmış Tist kaynakla
 | 19. Analiz laboratuvarı | Tist 14 | Baştan sona yeniden üretilebilir proje |
 | 20. Genel değerlendirme | Mist 14 | Yöntem seçimi ve sınav hazırlığı |
 
-Bir konu için seçilmeyen eski bölüm silinmemiştir. Eski Mist bölümleri
-`chapters/`, Tist bölümleri `sources/Temel-istatistik/chapters/` altında
-karşılaştırma ve ileride yapılacak editoryal aktarımlar için durmaktadır.
+Kaynak karşılaştırması için [Mist bölümleri](https://github.com/ibrahimguney/istatistik-kitabi/tree/c73efde608e85b41ad2ec7c991bbb82c865127b1/chapters) ve [Tist bölümleri](https://github.com/ibrahimguney/istatistik-kitabi/tree/c73efde608e85b41ad2ec7c991bbb82c865127b1/sources/Temel-istatistik/chapters) arşiv sürümünden açılabilir.
