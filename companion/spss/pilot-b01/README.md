@@ -47,9 +47,8 @@ Doğrulanmış frekans ve betimsel tablolar ile ortak rapor
 
 ## 1. Paketi açın
 
-Güncel `B01-PAKET-OLUSTUR.py.txt` dosyasını Python ile çalıştırın;
-yanında `b01-windows-spss29-csv.zip` oluşturur. Eski ZIP'in üzerine yazmaz.
-ZIP'in tümünü yeni bir klasöre çıkarın; önceki sonuç dosyalarını koruyun.
+B01 Windows paketinin tüm içeriğini yeni bir klasöre çıkarın.
+Önceki sonuç dosyalarınızı ayrı tutun.
 Örneğin `C:/B01-SPSS-CSV` klasörünün içinde `companion`, `b01.R`, `b01.py`
 ve bu README bulunmalı; iç içe ikinci bir paket klasörü olmamalı.
 Farklı klasör kullanabilirsiniz; aşağıdaki örnek yolu buna göre değiştirin.

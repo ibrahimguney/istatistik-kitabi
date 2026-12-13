@@ -1,0 +1,19 @@
+SET DECIMAL=DOT.
+GET DATA /TYPE=TXT
+ /FILE='companion/spss/csv/b04.csv'
+ /ENCODING='UTF8'
+ /ARRANGEMENT=DELIMITED /DELCASE=LINE
+ /DELIMITERS="," /QUALIFIER='"'
+ /FIRSTCASE=2
+ /VARIABLES=rep F8.0 ort5 F24.16 ort30 F24.16.
+FILTER OFF.
+WEIGHT OFF.
+SPLIT FILE OFF.
+VARIABLE LABELS rep 'Benzetim tekrar numarasi; ogrenci degildir'.
+VARIABLE LEVEL rep (NOMINAL).
+VARIABLE LABELS ort5 'n=5 orneklem ortalamasi'.
+VARIABLE LEVEL ort5 (SCALE).
+VARIABLE LABELS ort30 'n=30 orneklem ortalamasi'.
+VARIABLE LEVEL ort30 (SCALE).
+EXECUTE.
+SAVE OUTFILE='companion/spss/sav/b04.sav'.

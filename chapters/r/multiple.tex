@@ -46,3 +46,24 @@ tasarımı ayrıca gerekçelendirilir. VIF'nin küçük olması bu varsayımlar�
 
 \textbf{Pekiştirme ve yanıt.} Aynı beş saatte devamsızlık bir güne inerse
 öngörü 47 olur. Üç puanlık koşullu farkı otomatik olarak nedensel etki saymayın.
+
+\subsection*{STAR98 modellerini karşılaştırma}
+
+Aşağıdaki kodu proje kökünden çalıştırın. İki model aynı 303 satırı kullanır.
+\texttt{na.fail} seçimi, eksik bir değer varsa satırları sessizce atlamak
+yerine işlemi durdurur.
+
+\begin{lstlisting}[style=prismR]
+veri <- read.csv("companion/data/clean/star98_districts.csv")
+veri$basari_yuzde <- 100 * veri$above_median_rate
+azaltilmis <- lm(basari_yuzde ~ low_income_pct,
+                 data = veri, na.action = na.fail)
+genis <- update(azaltilmis, . ~ . + pupil_teacher_ratio +
+  teacher_experience_years + spending_per_pupil_thousands +
+  college_prep_pct)
+anova(azaltilmis, genis)
+summary(genis)$r.squared - summary(azaltilmis)$r.squared
+\end{lstlisting}
+
+İkinci satırdaki kısmi \Fstat yaklaşık 8,88, $R^2$ farkı yaklaşık
+0,03302'dir.

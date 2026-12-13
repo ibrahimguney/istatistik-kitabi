@@ -8,11 +8,12 @@ Bu bölümün sonunda okuyucu:
   \item iki değişken arasındaki ilişkiyi saçılım grafiğinde yön, biçim, güç ve aykırı değer bakımından inceleyebilecek,
   \item kovaryans ile Pearson korelasyonunun mantığını açıklayabilecek,
   \item Pearson ve Spearman korelasyonları arasında veri yapısına uygun seçim yapabilecek,
+  \item bir veya üç değişken için düzeltilmiş kısmi korelasyonu hesaplayıp yorumlayabilecek,
   \item korelasyon katsayısı, güven aralığı, $p$-değeri ve örneklem hacmini birlikte yorumlayabilecek,
   \item doğrusal olmayan ilişki, aykırı değer, ranj daralması ve alt grup karışımının korelasyona etkisini tanıyabilecek,
   \item korelasyon ile açıklanan varyans oranını birbirinden ayırabilecek,
   \item gözlenen ilişkiyi nedensellik iddiasına dönüştürmeden alternatif açıklamalar üretebilecek,
-  \item Python ve SPSS çıktılarından bilimsel bir korelasyon raporu oluşturabilecektir.
+  \item Python, R ve SPSS ile korelasyon hesaplayıp elde ettiği sonuçları raporlayabilecektir.
 \end{itemize}
 \end{hedefler}
 
@@ -249,16 +250,50 @@ değişkeninin doğal değişkenliği, ölçüm hatası ve karar bağlamı göz 
 bulundurulmalıdır.
 
 \section{Spearman sıra korelasyonu}
+\label{sec:spearman-sira-korelasyonu}
 \index{Spearman korelasyonu}
 \index{sıra korelasyonu}
 
 Spearman korelasyonu ham puanların sıralarına Pearson korelasyonu uygulanarak
-elde edilir. Bağlı sıra yoksa
+elde edilir. Her değişkeni kendi içinde küçükten büyüğe sıralayın.
+$d_i$, $i$'nci gözlemin iki sıra numarası arasındaki fark, $n$ ise
+eşleşmiş gözlem sayısıdır. İki değişkende de bağlı sıra yoksa
 \[
 r_s=1-\frac{6\sum d_i^2}{n(n^2-1)}
 \]
-formülü kullanılabilir; uygulamada yazılım bağlı sıraları uygun biçimde ele
-alır.
+formülü kullanılabilir.
+
+\subsection*{Beş öğrenciyle adım adım hesaplama}
+
+Yapay veride her satır bir öğrencinin uyku süresini ve kaygı puanını gösterir.
+En küçük değer her iki değişkende de 1. sırayı alır.
+
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Öğrenci & Uyku (saat) & Kaygı & Uyku sırası & Kaygı sırası & $d_i$ & $d_i^2$ \\
+\midrule
+A & 5 & 72 & 1 & 5 & $-4$ & 16 \\
+B & 6 & 60 & 2 & 3 & $-1$ & 1 \\
+C & 7 & 64 & 3 & 4 & $-1$ & 1 \\
+D & 8 & 48 & 4 & 1 & $3$ & 9 \\
+E & 9 & 55 & 5 & 2 & $3$ & 9 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Örneğin A öğrencisi için $d_A=1-5=-4$ olur. Beş kareyi topladığımızda
+$\sum d_i^2=36$ elde ederiz. Formülde yerine yazarsak
+\[
+r_s=1-\frac{6\cdot36}{5(5^2-1)}=-0{,}80.
+\]
+Bu beş öğrencide daha uzun uyku süresi genellikle daha düşük kaygı sırasıyla
+birlikte görülür.
+
+Eşit değerler varsa o değerlerin paylaşacağı sıraların ortalamasını verin.
+Örneğin 2. ve 3. sırayı paylaşan iki gözleme de 2,5 verilir. Ardından sıra
+sütunlarının Pearson korelasyonunu hesaplayın. Bölümün sonundaki
+çözümlü problemde bu durumu uygulayabilirsiniz.
 
 Spearman katsayısı şu durumlarda yararlıdır:
 
@@ -431,19 +466,89 @@ kanıtları gerekir. İstatistiksel kontrol bütün karıştırıcıları otomat
 ortadan kaldırmaz.
 
 \section{Kısmi korelasyon ve kontrol yanılgısı}
+\label{sec:kismi-korelasyon}
 \index{kısmi korelasyon}
 \index{kontrol değişkeni}
 
-Kısmi korelasyon, bir veya daha fazla değişkenle doğrusal olarak ortaklaşan
-kısım çıkarıldıktan sonra iki değişken arasındaki ilişkiyi özetler. Örneğin
-uyku ile kaygı ilişkisi sınıf düzeyi sabit tutulduğunda incelenebilir.
+Kısmi korelasyon, kontrol değişkenlerinin doğrusal olarak açıkladığı kısım
+her iki değişkenden çıkarıldığında geriye kalan ilişkinin yönünü ve
+büyüklüğünü özetler. Örneğin fiziksel etkinlik düzeyi hesaba katıldığında
+uyku süresi ile kaygı puanı arasında nasıl bir ilişki kalır?
+
+\subsection*{Tek kontrol değişkeniyle hesaplama}
+
+$X$ uyku süresini, $Y$ kaygı puanını, $Z_1$ ise haftalık fiziksel etkinlik
+günü sayısını göstersin. Tek kontrol değişkeni için üç Pearson katsayısı
+aynı öğrenciler üzerinden hesaplanır:
+\[
+r_{XY\cdot Z_1}=
+\frac{r_{XY}-r_{XZ_1}r_{YZ_1}}
+{\sqrt{(1-r_{XZ_1}^2)(1-r_{YZ_1}^2)}}.
+\]
+Tablo~\ref{tab:kismi-korelasyon-veri} üzerinden $r_{XY}\approx-0{,}808$,
+$r_{XZ_1}\approx0{,}577$ ve $r_{YZ_1}\approx-0{,}420$ bulunur.
+Hesaplamada yuvarlanmamış değerleri kullanınca
+$r_{XY\cdot Z_1}\approx-0{,}764$ elde edilir.
+Fiziksel etkinlik için düzeltme yapıldığında ilişkinin yönü negatif kalır.
+
+\subsection*{Üç kontrol değişkeniyle hesaplama}
+
+Örneğe haftalık sınav sayısını ($Z_2$) ve günlük kafeinli içecek sayısını
+($Z_3$) ekleyelim. Aşağıdaki sekiz yapay gözlem, bölümün başındaki
+20 öğrencilik vakayla aynı araştırma sorusunu ele alan bir hesaplama örneğidir.
+
+\begin{table}[htbp]
+\centering
+\caption{Kısmi korelasyon için yapay öğretim verisi}
+\label{tab:kismi-korelasyon-veri}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Öğrenci & Uyku (saat) & Kaygı & Etkinlik (gün) & Sınav & İçecek \\
+\midrule
+A & 7,5 & 52 & 3 & 2 & 1 \\
+B & 7,5 & 50 & 3 & 2 & 3 \\
+C & 5,5 & 66 & 3 & 4 & 1 \\
+D & 5,5 & 64 & 3 & 4 & 3 \\
+E & 7,5 & 44 & 5 & 2 & 1 \\
+F & 7,5 & 54 & 5 & 2 & 3 \\
+G & 7,5 & 50 & 5 & 4 & 1 \\
+H & 7,5 & 60 & 5 & 4 & 3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{enumerate}
+  \item $X$'i $Z_1,Z_2,Z_3$ ile yordayın. Her öğrenci için
+  $e_X=X-\widehat X$ artığını hesaplayın.
+  \item Aynı öğrenciler ve aynı kontrol değişkenleriyle $Y$'yi yordayın.
+  Her öğrenci için $e_Y=Y-\widehat Y$ artığını hesaplayın.
+  \item İki artık sütununun Pearson korelasyonunu alın:
+  \[
+    r_{XY\cdot Z_1,Z_2,Z_3}=\operatorname{cor}(e_X,e_Y)\approx-0{,}555.
+  \]
+\end{enumerate}
+
+Örneğin A öğrencisi için modeller $\widehat X=7{,}0$ saat ve
+$\widehat Y=51$ puan verir. Bu öğrenci için artıklar sırasıyla 0,5 saat ve
+1 puandır. Son adım, sekiz öğrencinin bu şekilde hesaplanan artıklarını
+kullanır. Her iki modelde de bir sabit terim bulunur. Eksik veriler varsa
+iki modeli ve karşılaştırılacak düzeltilmemiş korelasyonu aynı tam gözlemlerle
+hesaplayın. Artık sütunlarından birinin varyansı sıfırsa kısmi korelasyon
+tanımsızdır.
+
+Bu örnekte üç değişken hesaba katıldıktan sonra uyku ile kaygı arasındaki
+negatif doğrusal ilişki zayıflamıştır. Uyku süresi modelin beklediğinden
+uzun olan öğrencilerde kaygı puanı da modelin beklediğinden düşük olma
+eğilimindedir.
 
 Ancak bir değişkeni ``kontrol etmek'' nedensel sorunu otomatik çözmez. Araya
 giren değişkeni, ortak etkinin sonucunu veya ölçüm hatalı bir kovaryatı modele
 eklemek yeni yanlılık oluşturabilir. Kontrol değişkenleri yalnız $p$-değerine
 veya korelasyon tablosuna göre değil, kuramsal nedensel gerekçeyle seçilmelidir.
 
-Bu konu Bölüm 11'de doğrusal regresyon çerçevesinde ayrıntılandırılacaktır.
+Artıkların kullanımı için Bölüm~\ref{ch:multiple-regression}'deki çoklu
+regresyon modeline, kontrol değişkenlerinin seçimi için aynı bölümdeki
+\ref{sec:confounding} numaralı alt başlığa bakın.
 
 \section{Çok sayıda korelasyon ve seçici raporlama}
 \index{çoklu test}
@@ -522,6 +627,39 @@ Korelasyon katsayıları birbirinin yerine seçilecek iki farklı ``anlamlılık
 yolu'' değildir; Pearson doğrusal, Spearman sıralara dayalı tekdüze ilişkiyi
 hedefler.
 
+\subsection*{Spearman ve kısmi korelasyonu doğrulama}
+
+Aşağıdaki Python kodu beş öğrencilik Spearman örneğini ve sekiz
+öğrencilik kısmi korelasyon örneğini yeniden hesaplar.
+
+\begin{lstlisting}
+import numpy as np
+from scipy import stats
+
+print(stats.spearmanr([5, 6, 7, 8, 9],
+                      [72, 60, 64, 48, 55]).statistic)
+
+# Uyku, kaygi, etkinlik gunu, sinav, kafeinli icecek
+veri = np.array([
+    [7.5, 52, 3, 2, 1], [7.5, 50, 3, 2, 3],
+    [5.5, 66, 3, 4, 1], [5.5, 64, 3, 4, 3],
+    [7.5, 44, 5, 2, 1], [7.5, 54, 5, 2, 3],
+    [7.5, 50, 5, 4, 1], [7.5, 60, 5, 4, 3],
+])
+uyku_kaygi = veri[:, :2]
+print(stats.pearsonr(*uyku_kaygi.T).statistic)
+
+for kontroller in (veri[:, 2:3], veri[:, 2:]):
+    tasarim = np.column_stack([np.ones(len(veri)), kontroller])
+    katsayilar = np.linalg.lstsq(tasarim, uyku_kaygi, rcond=None)[0]
+    artiklar = uyku_kaygi - tasarim @ katsayilar
+    print(stats.pearsonr(*artiklar.T).statistic)
+\end{lstlisting}
+
+İlk çıktı Spearman katsayısı $-0{,}80$'dir. Ardından düzeltilmemiş,
+tek kontrollü ve üç kontrollü korelasyonlar sırasıyla yaklaşık
+$-0{,}808$, $-0{,}764$ ve $-0{,}555$ olarak yazdırılır.
+
 \section{SPSS ile korelasyon analizi}
 
 \begin{enumerate}
@@ -533,6 +671,35 @@ hedefler.
   \item Katsayı, kesin $p$-değeri ve her çift için geçerli $n$ değerini okuyun.
   \item Güven aralığı sürümde doğrudan verilmiyorsa bootstrap seçeneğini veya uygun ek yordamı kullanın.
 \end{enumerate}
+
+\subsection*{Kısmi korelasyon}
+
+Yeni bir SPSS oturumunda aşağıdaki komutları çalıştırın. Veri girişi
+bölümü sekiz yapay gözlemi oluşturur. \texttt{/STATISTICS=CORR}
+düzeltilmemiş Pearson katsayısını da tabloda gösterir. İki kısmi
+korelasyonun yaklaşık $-0{,}764$ ve $-0{,}555$ olması beklenir.
+
+\begin{lstlisting}[style=prismSPSS]
+SET DECIMAL=DOT.
+DATA LIST FREE /uyku (F3.1) kaygi etkinlik sinav icecek (F2.0).
+BEGIN DATA
+7.5 52 3 2 1
+7.5 50 3 2 3
+5.5 66 3 4 1
+5.5 64 3 4 3
+7.5 44 5 2 1
+7.5 54 5 2 3
+7.5 50 5 4 1
+7.5 60 5 4 3
+END DATA.
+
+PARTIAL CORR VARIABLES=uyku kaygi BY etkinlik
+ /STATISTICS=CORR
+ /MISSING=LISTWISE.
+PARTIAL CORR VARIABLES=uyku kaygi BY etkinlik sinav icecek
+ /STATISTICS=CORR
+ /MISSING=LISTWISE.
+\end{lstlisting}
 
 \begin{outputguidebox}
 Korelasyon tablosunu şu sırayla okuyun: (1) değişkenlerin yönü ve kodlaması,

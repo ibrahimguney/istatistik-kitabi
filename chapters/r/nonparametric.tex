@@ -14,7 +14,7 @@ wilcox.test(a, b, alternative = "two.sided",
 
 # Ayni kisilerin iki olcumu
 once <- c(10, 12, 15, 18, 20, 22)
-sonra <- c(12, 13, 18, 19, 24, 25)
+sonra <- c(12, 13, 18, 23, 24, 28)
 wilcox.test(sonra, once, paired = TRUE,
             alternative = "two.sided", exact = TRUE,
             correct = FALSE)
@@ -31,9 +31,10 @@ pairwise.wilcox.test(puan, grup,
 \begin{outputguidebox}
 \textbf{Çözüm ve kontrol değerleri.} Bağımsız iki grupta sıra toplamına
 dayalı istatistik $W=25$ ve kesin iki yönlü $p=0{,}00794$'tür.
-Eşleştirilmiş örnekte bütün farklar pozitif olduğundan $V=21$ ve kesin
-$p=0{,}03125$ bulunur. Üç grup için $H(2)=7{,}20$, $p=0{,}02732$'dir.
-Genel test hangi çiftlerin farklı olduğunu tek başına göstermez.
+Eşleştirilmiş örnekte mutlak farklar birbirinden farklıdır ve bütün
+farklar pozitiftir. $V=21$ ve kesin $p=0{,}03125$ bulunur.
+Üç grup için $H(2)=7{,}20$, $p=0{,}02732$'dir. Holm düzeltmesinden
+sonra üç ikili karşılaştırmanın da $p$-değeri 0,30 olur.
 \end{outputguidebox}
 
 \textbf{Yorum.} R, bağlı sıra veya sıfır fark bulunduğunda kesin yöntemi

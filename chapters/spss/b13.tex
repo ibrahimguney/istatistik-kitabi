@@ -37,7 +37,7 @@ açın; önceki bölümden kalan etkin veriyle devam etmeyin.
 {\raggedright
 \noindent\textbf{Komutların görevi.} \texttt{CORRELATIONS} Pearson ilişkisini, \texttt{REGRESSION} yıl sonu notunun doğrusal modelini hesaplar. \texttt{SCATTERPLOT} ve \texttt{RESIDUALS} model artıklarını incelemek içindir.\par}
 
-\par\noindent\begin{minipage}{\linewidth}
+\begin{applicationblock}
 \textbf{Uygulama kodu:} \texttt{b13}. Veri açma ve tanımlama:
 
 \begin{lstlisting}[style=prismSPSS]
@@ -63,9 +63,9 @@ VARIABLE LEVEL
  age absences g1 g2 g3 (SCALE).
 EXECUTE.
 \end{lstlisting}
-\end{minipage}\par
+\end{applicationblock}
 
-\par\noindent\begin{minipage}{\linewidth}
+\begin{applicationblock}
 \textbf{Korelasyon, model ve grafikler.} Veri açıldıktan sonra çalıştırın.
 
 \begin{lstlisting}[style=prismSPSS]
@@ -80,7 +80,7 @@ REGRESSION /STATISTICS=COEFF R ANOVA CI(95)
  /RESIDUALS=HISTOGRAM(ZRESID).
 \end{lstlisting}
 
-\end{minipage}\par
+\end{applicationblock}
 
 \begin{outputguidebox}
 \textbf{Paylaşılan SPSS tablolarıyla doğrulanan değerler.}
@@ -107,7 +107,7 @@ bölünmesidir; standart sapmasının tam 1 olması beklenmez.
 \end{outputguidebox}
 
 
-\par\noindent\begin{minipage}{\linewidth}
+\begin{applicationblock}
 \subsection{R uygulaması}
 \label{sec:r-gercek-b13}
 
@@ -130,7 +130,7 @@ zresid <- artik/sigma(model)
 print(c(satir=nrow(veri), sutun=ncol(veri),
   eksik=sum(is.na(veri)), sifir_not=sum(veri$g3 == 0)))
 \end{lstlisting}
-\end{minipage}\par
+\end{applicationblock}
 
 \textbf{Dosya yolu sorunu yaşarsanız.} İlk satır yerine aşağıdaki
 komutla \texttt{b13.csv} dosyasını seçin; ardından kontrol bloğundan
@@ -139,7 +139,7 @@ devam edin.
 veri <- read.csv(file.choose())
 \end{lstlisting}
 
-\par\noindent\begin{minipage}{\linewidth}
+\begin{applicationblock}
 \textbf{Modelin sayısal özeti.} Küçük $p$ değerlerini sıfıra
 yuvarlamamak için 15 anlamlı basamakla yazdırın.
 
@@ -164,9 +164,9 @@ $r=0{,}801467932017414$, $R^2=0{,}642350846052270$ ve
 G1=10 için tahmin 9,40975711892797 bulunmuştur. Katsayı tablosu
 hem sabit hem eğim için standart hata, $t$, $p$ ve güven aralığı
 verir. R burada yeniden çalıştırılmamış; paylaşılan çıktılar incelenmiştir.
-\end{minipage}\par
+\end{applicationblock}
 
-\par\noindent\begin{minipage}{\linewidth}
+\begin{applicationblock}
 \textbf{Betimsel ve artık özetleri.} SPSS'in artık tablosuyla
 karşılaştırma için aynı ölçeklemeyi koruyun.
 
@@ -186,9 +186,9 @@ print(rbind(tahmin=betimsel(tahmin), artik=betimsel(artik),
 $[-4{,}236510;\ 1{,}828148]$, standart sapması 0,998730'dur.
 Artık ortalamalarının $10^{-16}$ civarında görünmesi sayısal
 hesap hassasiyetiyle ilgilidir; anlamlı bir ortalama sapması değildir.
-\end{minipage}\par
+\end{applicationblock}
 
-\par\noindent\begin{minipage}{\linewidth}
+\begin{applicationblock}
 \textbf{Grafikleri üretme.} Paylaşılan R görseli üç paneli de içerir.
 
 \begin{lstlisting}[style=prismR]
@@ -203,9 +203,9 @@ hist(zresid, breaks=15, main="Artik histogrami",
      xlab="ZRESID")
 par(mfrow=c(1, 1))
 \end{lstlisting}
-\end{minipage}\par
+\end{applicationblock}
 
-\par\noindent\begin{minipage}{\linewidth}
+\begin{applicationblock}
 \subsection{Python uygulaması}
 \label{sec:python-b13}
 
@@ -238,9 +238,9 @@ model_sh = np.sqrt(np.sum(artik**2)/serbestlik)
 zresid = artik/model_sh
 zpred = (tahmin-tahmin.mean())/tahmin.std(ddof=1)
 \end{lstlisting}
-\end{minipage}\par
+\end{applicationblock}
 
-\par\noindent\begin{minipage}{\linewidth}
+\begin{applicationblock}
 \textbf{Sayısal çıktı.} Etiketler paylaşılan terminal çıktısıyla aynıdır.
 
 \begin{lstlisting}[style=prismPythonApp]
@@ -271,9 +271,9 @@ sıfır eksik değer ve 38 sıfır not vardır. Korelasyon ve eğim için
 $p\approx9{,}00143\times10^{-90}$ bulunmuştur. \texttt{.15g},
 15 ondalık basamak değil 15 anlamlı basamak ister; çok küçük
 değerleri bilimsel gösterimle korur.
-\end{minipage}\par
+\end{applicationblock}
 
-\par\noindent\begin{minipage}{\linewidth}
+\begin{applicationblock}
 \textbf{Grafikleri üretme.} Çizgi G1'e göre sıralanarak çizilir.
 
 \begin{lstlisting}[style=prismPythonApp]
@@ -294,7 +294,7 @@ eksenler[2].set(xlabel="ZRESID", ylabel="Frekans",
                 title="Artik histogrami")
 plt.tight_layout(); plt.show()
 \end{lstlisting}
-\end{minipage}\par
+\end{applicationblock}
 
 \Needspace{12\baselineskip}
 \subsection{Sonuçların karşılaştırılması ve ortak rapor}

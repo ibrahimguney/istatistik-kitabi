@@ -62,7 +62,7 @@ FORMATS g3 (F14.9).
 EXECUTE.
 \end{lstlisting}
 
-\par\noindent\begin{minipage}{\linewidth}
+\begin{applicationblock}
 \textbf{Gözlenen test ve özet.} Veri açma bloğundan sonra çalıştırın.
 
 \begin{lstlisting}[style=prismSPSS]
@@ -75,9 +75,9 @@ FORMATS n (F8.0).
 FORMATS ort ss etki_d (F14.9).
 LIST VARIABLES=n ort ss etki_d.
 \end{lstlisting}
-\end{minipage}\par
+\end{applicationblock}
 
-\par\noindent\begin{minipage}{\linewidth}
+\begin{applicationblock}
 \textbf{Ayrı planlama adımı.} Aşağıdaki komut ham veriden yeni bir
 etki tahmin etmez; belirtilen varsayımlarla gereken hacmi hesaplar.
 
@@ -88,7 +88,7 @@ POWER MEANS ONESAMPLE
  SD=4.581442611 MEAN=11 NULL=10.
 \end{lstlisting}
 
-\end{minipage}\par
+\end{applicationblock}
 
 \begin{outputguidebox}
 \textbf{Paylaşılan SPSS çıktısıyla doğrulanan değerler.}
@@ -108,7 +108,7 @@ gözlenen $d$ ile aynı değildir. \emph{Power}=0,8 hedef gücü,
 \end{outputguidebox}
 
 
-\par\noindent\begin{minipage}{\linewidth}
+\begin{applicationblock}
 \subsection{R uygulaması}
 \label{sec:r-gercek-b10}
 
@@ -138,9 +138,9 @@ print(sum(veri$g3 == 0))
 \textbf{Çıktıyı okuma.} Paylaşılan R çıktısında 395 satır, 10 sütun,
 sıfır eksik değer ve analizde tutulan 38 sıfır not vardır.
 Gözlenen etki 0,090624, iki yönlü $p$ değeri 0,072448'dir.
-\end{minipage}\par
+\end{applicationblock}
 
-\par\noindent\begin{minipage}{\linewidth}
+\begin{applicationblock}
 \textbf{İleriye dönük plan.} \texttt{strict=TRUE} iki kuyruğu da
 hesaba katar; \texttt{ceiling} gereken hacmi yukarı yuvarlar.
 
@@ -162,9 +162,9 @@ print(c(n_kesirli=plan$n, n_plan=n_plan,
 \textbf{Çıktıyı okuma.} R çıktısında kesirli hacim yaklaşık
 166,6755, yukarı yuvarlanan hacim 167'dir. Güç 166 kişide
 0,798386, 167 kişide 0,800771 olur; hedefe aşağı yuvarlanmaz.
-\end{minipage}\par
+\end{applicationblock}
 
-\par\noindent\begin{minipage}{\linewidth}
+\begin{applicationblock}
 \subsection{Python uygulaması}
 \label{sec:python-b10}
 
@@ -200,9 +200,9 @@ print(int((veri.g3 == 0).sum()))
 10 sütun, sıfır eksik değer ve 38 sıfır not gösterir. Gözlenen
 analizin 11 özet değeri R ile 13 ondalık basamakta eşleşir.
 R ve Python kodları ham veriyi tek satırlık özetle değiştirmez.
-\end{minipage}\par
+\end{applicationblock}
 
-\par\noindent\begin{minipage}{\linewidth}
+\begin{applicationblock}
 \textbf{İleriye dönük plan.} Önceki Python bloğundan sonra çalıştırın.
 \texttt{nct}, merkezî olmayan $t$ dağılımıyla iki kuyruklu gücü
 hesaplar. Kök çözümü yukarı yuvarlanır; bir eksik kişi de kontrol edilir.
@@ -228,7 +228,7 @@ print("n_bir_eksik:", n_plan-1,
 \textbf{Çıktıyı okuma.} Python da 167 kişi sonucunu verir.
 Planlama standart sapması üç yazılımda da tam olarak
 \texttt{4.581442611} girilmiştir; hesap öncesinde 4,58'e yuvarlanmaz.
-\end{minipage}\par
+\end{applicationblock}
 
 \subsection{Sonuçların karşılaştırılması ve ortak rapor}
 13 Eylül 2026'da paylaşılan SPSS tabloları ile R ve Python metin

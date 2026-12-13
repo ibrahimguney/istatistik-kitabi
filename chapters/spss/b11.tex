@@ -41,7 +41,7 @@ değişkenini ekler.
 {\raggedright
 \noindent\textbf{Komutların görevi.} \texttt{GROUPS=sex(1 2)} bağımsız grupları ve fark yönünü tanımlar. \texttt{PAIRS=g3 WITH g1} aynı öğrencinin iki notunu eşleştirir. Aradaki \texttt{COMPUTE} ve \texttt{EXAMINE}, fark dağılımını kontrol eder.\par}
 
-\par\noindent\begin{minipage}{\linewidth}
+\begin{applicationblock}
 \textbf{Uygulama kodu:} \texttt{b11}. Doğrulanan veri dosyası
 \texttt{companion/spss} altındaki \texttt{csv/b11.csv} dosyasıdır.
 
@@ -71,9 +71,9 @@ VARIABLE LEVEL
 FORMATS g1 g3 (F14.9).
 EXECUTE.
 \end{lstlisting}
-\end{minipage}\par
+\end{applicationblock}
 
-\par\noindent\begin{minipage}{\linewidth}
+\begin{applicationblock}
 \textbf{İki analiz.} Veri açma bloğundan sonra çalıştırın.
 
 \begin{lstlisting}[style=prismSPSS]
@@ -94,7 +94,7 @@ T-TEST PAIRS=g3 WITH g1 (PAIRED)
  /CRITERIA=CI(.95).
 \end{lstlisting}
 
-\end{minipage}\par
+\end{applicationblock}
 
 \begin{outputguidebox}
 \textbf{Paylaşılan SPSS tablolarıyla doğrulanan değerler.}
@@ -133,7 +133,7 @@ Bu görünüm tek başına normalliği, varyans eşitliğini veya gözlemlerin
 bağımsızlığını doğrulamaz; önceden seçilen Welch testi değiştirilmez.
 
 
-\par\noindent\begin{minipage}{\linewidth}
+\begin{applicationblock}
 \subsection{R uygulaması}
 \label{sec:r-gercek-b11}
 
@@ -160,9 +160,9 @@ print(welch); print(eslesmis)
 \textbf{Çıktıyı okuma.} Paylaşılan R çıktısında Welch için iki yönlü
 $p=0{,}039577$, eşleştirilmiş test için $p=0{,}000429$ bulunmuştur.
 İki testin güven aralıkları da ilgili ortalama farkına aittir.
-\end{minipage}\par
+\end{applicationblock}
 
-\par\noindent\begin{minipage}{\linewidth}
+\begin{applicationblock}
 \textbf{Ayrıntılı özetler.} Aşağıdaki kod grup ve ölçüm özetlerini,
 iki testin sonuçlarını ve eşleştirilmiş etkiyi yazdırır.
 
@@ -191,9 +191,9 @@ print(sum(veri$g3 == 0))
 eksik değer vardır; 38 sıfır not analizde tutulmuştur.
 $d_z=-0{,}178706$, ortalama farkın \emph{farkların standart sapmasına}
 bölünmesiyle hesaplanır; iki grubun ortak standart sapması kullanılmaz.
-\end{minipage}\par
+\end{applicationblock}
 
-\par\noindent\begin{minipage}{\linewidth}
+\begin{applicationblock}
 \textbf{Grafikleri üretme.} Bu R grafiklerinin çıktısı paylaşılmamıştır;
 görsel inceleme için kod aşağıda ayrıca verilmiştir.
 
@@ -205,9 +205,9 @@ hist(fark, main="G3-G1", xlab="Difference")
 par(mfrow=c(1, 1))
 \end{lstlisting}
 
-\end{minipage}\par
+\end{applicationblock}
 
-\par\noindent\begin{minipage}{\linewidth}
+\begin{applicationblock}
 \subsection{Python uygulaması}
 \label{sec:python-b11}
 
@@ -240,9 +240,9 @@ print(eslesmis); print(eslesmis.confidence_interval(.95))
 \textbf{Çıktıyı okuma.} Paylaşılan Python çıktısında fark yönleri
 F--M ve G3--G1 olarak R ve SPSS ile aynıdır. Serbestlik derecesi
 Welch testinde kesirli, eşleştirilmiş testte 394'tür.
-\end{minipage}\par
+\end{applicationblock}
 
-\par\noindent\begin{minipage}{\linewidth}
+\begin{applicationblock}
 \textbf{Ayrıntılı özetler.} \texttt{ddof=1}, örneklem standart sapmasını
 seçer. Aşağıdaki özetlerin sayısal içeriği yüklenen Python çıktısıyla
 aynıdır; burada yazdırma düzeni kısaltılmıştır.
@@ -275,9 +275,9 @@ print(int((veri.g3 == 0).sum()))
 
 \textbf{Çıktıyı okuma.} Python çıktısı da 395 satır, 10 sütun, sıfır
 eksik değer ve 38 sıfır not gösterir. R ve Python ham kayıtları korur.
-\end{minipage}\par
+\end{applicationblock}
 
-\par\noindent\begin{minipage}{\linewidth}
+\begin{applicationblock}
 \textbf{Grafikleri üretme.} Bu Python grafiklerinin çıktısı
 paylaşılmamıştır; sayısal uyum grafiklerin doğrulandığı anlamına gelmez.
 
@@ -294,7 +294,7 @@ eksenler[2].set_title("G3-G1")
 plt.tight_layout(); plt.show()
 \end{lstlisting}
 
-\end{minipage}\par
+\end{applicationblock}
 
 \Needspace{15\baselineskip}
 \subsection{Sonuçların karşılaştırılması ve ortak rapor}

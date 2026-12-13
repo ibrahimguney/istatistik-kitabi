@@ -21,7 +21,7 @@ aralığını, \texttt{pass10} oranı için Wilson aralığını bulun
 {\raggedright
 \noindent\textbf{Komutların görevi.} \texttt{EXAMINE} ortalamanın $t$ aralığını verir. Sonraki \texttt{AGGREGATE} ve \texttt{COMPUTE} komutları oran için Wilson sınırlarını hesaplar; bunlar ayrı çıktılardır.\par}
 
-\par\noindent\begin{minipage}{\linewidth}
+\begin{applicationblock}
 \textbf{Uygulama kodu:} \texttt{b08}. Veri: \texttt{excel/b08.xlsx};
 komut: \texttt{syntax/b08.sps} (\texttt{companion/spss} altında).
 
@@ -46,7 +46,7 @@ FORMATS oran alt ust (F10.4).
 LIST VARIABLES=n oran alt ust.
 \end{lstlisting}
 
-\end{minipage}\par
+\end{applicationblock}
 
 \begin{outputguidebox}
 \textbf{Beklenen kontrol değerleri (SPSS burada çalıştırılmadı).}
@@ -61,7 +61,7 @@ toplanmış olmasının genelleme sınırlılığı aralık hesaplayarak ortadan
 \end{outputguidebox}
 
 
-\par\noindent\begin{minipage}{\linewidth}
+\begin{applicationblock}
 \subsection{R uygulaması}
 \label{sec:r-gercek-b08}
 
@@ -81,9 +81,9 @@ print(c(proportion=p, lower=center-half,
 \end{lstlisting}
 
 \textbf{Çıktıyı okuma.} Aşağıdaki ortak karşılaştırmada verilen nicelikleri, kodun yazdırdığı etiketler ve değişken sırasıyla eşleştirin. R kodu bu ortamda çalıştırılmamıştır.
-\end{minipage}\par
+\end{applicationblock}
 
-\par\noindent\begin{minipage}{\linewidth}
+\begin{applicationblock}
 \subsection{Python uygulaması}
 \label{sec:python-b08}
 
@@ -108,7 +108,7 @@ print(p, wilson)
 \end{lstlisting}
 
 \textbf{Çıktıyı okuma.} Yazdırılan değerleri aşağıdaki ortak kontrol noktalarıyla karşılaştırın; yalnız testin $p$ değerine bakarak rapor yazmayın.
-\end{minipage}\par
+\end{applicationblock}
 
 \subsection{Sonuçların karşılaştırılması ve ortak rapor}
 \begin{outputguidebox}

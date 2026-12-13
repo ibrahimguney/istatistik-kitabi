@@ -250,10 +250,29 @@ Kişi & M1 & M2 & M3 & M4 & M5 \\
 \end{tabular}
 \end{table}
 
-M4 değiştirilmeden hesaplanan alfa $0{,}294$'tür. Madde
-$M4_{\text{ters}}=6-M4$ biçiminde düzeltildiğinde alfa $0{,}964$ olur. Büyük
-değişim, ilk sonucun ölçeğin niteliğinden çok puanlama hatasını yansıttığını
-gösterir.
+\begin{enumerate}
+  \item M4'ü özgün puanlama anahtarına göre $6-M4$ ile çevirin. Örneğin,
+  ilk kişinin M4 puanı 5'ten 1'e, madde toplamı ise 11'den 7'ye düşer.
+  \item Beş maddeye ait örneklem varyanslarını toplayın.
+  Bir maddeyi ters çevirmek varyansını değiştirmez. Bu nedenle her iki
+  puanlamada da $\sum_j s_j^2\approx7{,}1364$ bulunur.
+  \item Kişi toplamlarının örneklem varyansını yeniden hesaplayın.
+  Bu varyans ters puanlama öncesi yaklaşık 9,3333, sonrasında 31,1515'tir.
+  Alfada değişen terim toplam puanın varyansıdır.
+\end{enumerate}
+
+\[
+\begin{aligned}
+\alpha_{\text{önce}} &\approx \frac54\left(1-\frac{7{,}1364}{9{,}3333}\right)
+ \approx 0{,}294,\\
+\alpha_{\text{sonra}} &\approx \frac54\left(1-\frac{7{,}1364}{31{,}1515}\right)
+ \approx 0{,}964.
+\end{aligned}
+\]
+
+Ters puanlama M4'ün diğer maddelerle kovaryanslarının işaretini değiştirir.
+Bu örnekte düzeltme, maddelerin aynı yönü göstermesini sağlar ve toplam puan
+varyansını artırır.
 
 \begin{table}[htbp]
 \centering
@@ -272,7 +291,11 @@ M5 & 3,42 & 0,890 & 0,957 \\
 \end{tabular}
 \end{table}
 
-Örnekte bütün düzeltilmiş madde--toplam korelasyonları pozitiftir. M2
+Örneğin M2'nin düzeltilmiş madde--toplam korelasyonu için her kişide
+M1, M3, ters puanlanan M4 ve M5'i toplayın ve bu toplamı M2 ile
+korele edin. Sonuç $r\approx0{,}831$'dir. M2 silinirse alfa ise aynı
+dört maddenin varyanslarıyla yeniden hesaplanır. Örnekte bütün
+düzeltilmiş madde--toplam korelasyonları pozitiftir. M2
 silindiğinde alfa çok küçük bir miktar yükselmektedir. Bu fark M2'yi otomatik
 olarak silmek için yeterli değildir. Maddenin kuramsal kapsamı, anlaşılabilirliği,
 benzer maddelerle fazlalığı ve başka örneklemlerdeki davranışı incelenmelidir.
@@ -302,15 +325,29 @@ içerik geçerliği ve ölçeğin hedeflediği kapsamla birlikte değerlendirilm
 \section{Omega neden raporlanabilir?}
 \index{omega katsayısı}
 
-Alfa maddelerin ortak yapıya katkılarının benzer olmasına güçlü biçimde
-dayanabilir. Tek faktörlü eşlenik bir modelde yükler $\lambda_j$ ve özgül hata
-varyansları $\theta_j$ ise toplam omega basitleştirilmiş olarak
+Alfanın güvenirlik olarak yorumlanması, maddelerin ortak yapıya katkılarının
+eşitliği gibi koşullara dayanır. Faktör varyansının 1'e sabitlendiği ve
+madde hatalarının ilişkisiz kabul edildiği tek faktörlü bir modelde,
+$\lambda_j$ faktör yükü ve $\theta_j$ hata varyansı olmak üzere, eşit
+ağırlıklı madde toplamı için omega
 \[
 \omega=\frac{\left(\sum_{j=1}^{k}\lambda_j\right)^2}
 {\left(\sum_{j=1}^{k}\lambda_j\right)^2+\sum_{j=1}^{k}\theta_j}
 \]
 biçiminde ifade edilir. Omega, maddelerin faktör yüklerinin eşit olmasını
 gerektirmeyen model temelli bir yaklaşım sunar \citep{dunn2014,mcneish2018}.
+
+\subsection*{Üç maddeyle omega hesabı}
+
+Varsayımsal bir modelde standartlaştırılmış madde yükleri 0,80, 0,70 ve
+0,60 olsun. Standartlaştırılmış maddelerde bu model altında hata varyansları
+$1-\lambda_j^2$ olduğundan sırasıyla 0,36, 0,51 ve 0,64 bulunur.
+\[
+\omega=\frac{(0{,}80+0{,}70+0{,}60)^2}
+{(0{,}80+0{,}70+0{,}60)^2+0{,}36+0{,}51+0{,}64}\approx0{,}745.
+\]
+Kurulan model altında standartlaştırılmış maddelerin toplam puan
+varyansının yaklaşık yüzde 74,5'i ortak faktöre atfedilir.
 
 \begin{sezgibox}
 Alfa gözlenen madde varyans ve kovaryanslarından tek bir özet üretir. Omega
@@ -356,24 +393,35 @@ aktarılmaz.
 
 \section{Python ile alfa ve madde tanıları}
 
+Öğrenci paketindeki \texttt{guvenirlik.csv} dosyasını çalışma dizinine
+yerleştirin. Python ve R örnekleri, alfa ve madde tanıları için aynı
+eksiksiz katılımcı grubunu kullanır.
+
 \begin{lstlisting}[style=prismPython,caption={Cronbach alfa ve madde tanıları için Python kodu}]
-import numpy as np
 import pandas as pd
 
 def cronbach_alpha(frame):
     x = frame.to_numpy(dtype=float)
     k = x.shape[1]
+    if k < 2 or len(x) < 2:
+        raise ValueError("En az iki madde ve iki tam gozlem gerekir.")
     item_variances = x.var(axis=0, ddof=1).sum()
     total_variance = x.sum(axis=1).var(ddof=1)
+    if total_variance == 0:
+        raise ValueError("Toplam puan varyansi sifir.")
     return k / (k - 1) * (1 - item_variances / total_variance)
 
 items = ["M1", "M2", "M3", "M4", "M5"]
-df = pd.read_csv("guvenirlik.csv")
+ham = pd.read_csv("guvenirlik.csv")[items]
+if (ham.notna() & ~ham.isin(range(1, 6))).any().any():
+    raise ValueError("Madde puanlari 1 ile 5 arasinda olmalidir.")
+tam = ham.dropna()
 
 # Besli maddede ters puanlama
-df["M4_t"] = 6 - df["M4"]
-scored = df[["M1", "M2", "M3", "M4_t", "M5"]]
+scored = tam.assign(M4=6 - tam["M4"])
 
+print("Gecerli N:", len(scored), "Dislanan:", len(ham) - len(scored))
+print("Ters puanlama oncesi alpha =", cronbach_alpha(tam))
 print("alpha =", cronbach_alpha(scored))
 
 for item in scored.columns:
@@ -389,25 +437,31 @@ eksik değer işlemi, madde aralığı ve ters puanlama koddan önce belgelenmel
 
 \section{R ile alfa ve omega}
 
-Temel alfa hesabı ek paket olmadan yapılabilir:
+Ek paket olmadan alfa hesaplanabilir. Kodun son kısmı, üç maddeli
+varsayımsal omega örneğindeki yükleri ve hata varyanslarını kullanır.
 
 \begin{lstlisting}[style=prismR,caption={R ile alfa hesabı ve omega için model temelli seçenek}]
 cronbach_alpha <- function(x) {
   x <- as.data.frame(x)
   k <- ncol(x)
-  k / (k - 1) *
-    (1 - sum(sapply(x, var, na.rm = TRUE)) /
-       var(rowSums(x), na.rm = TRUE))
+  stopifnot(k >= 2, nrow(x) >= 2, !anyNA(x))
+  toplam_varyansi <- var(rowSums(x))
+  stopifnot(toplam_varyansi > 0)
+  k / (k - 1) * (1 - sum(sapply(x, var)) / toplam_varyansi)
 }
 
-d <- read.csv("guvenirlik.csv")
-d$M4_t <- 6 - d$M4
-puanlanan <- d[c("M1", "M2", "M3", "M4_t", "M5")]
+ham <- read.csv("guvenirlik.csv")[paste0("M", 1:5)]
+degerler <- as.matrix(ham)
+stopifnot(all(degerler[!is.na(degerler)] %in% 1:5))
+tam <- ham[complete.cases(ham), ]
+puanlanan <- transform(tam, M4 = 6 - M4)
+cat("Gecerli N:", nrow(tam), "Dislanan:", nrow(ham) - nrow(tam), "\n")
+cronbach_alpha(tam)
 cronbach_alpha(puanlanan)
 
-# psych paketi kuruluysa ayrintili alfa ve omega:
-# psych::alpha(puanlanan, check.keys = FALSE)
-# psych::omega(puanlanan, nfactors = 1)
+yuk <- c(0.80, 0.70, 0.60)
+hata <- 1 - yuk^2
+sum(yuk)^2 / (sum(yuk)^2 + sum(hata))
 \end{lstlisting}
 
 Otomatik anahtar düzeltme seçenekleri öğretim amacıyla yararlı görünse de,
@@ -416,15 +470,20 @@ yerini tutmaz.
 
 \section{SPSS ile uygulama ve çıktı okuma}
 
+Öğrenci paketindeki SPSS komut dosyası CSV'yi içe aktarır. Veri zaten
+açıksa aşağıdaki komutlarla ters puanlama ve alfa hesabı yapılabilir.
+
 \begin{lstlisting}[style=prismSPSS,caption={SPSS ile ters puanlama ve alfa analizi}]
-RECODE M4 (1=5) (2=4) (3=3) (4=2) (5=1) INTO M4_T.
+RECODE M4 (1=5) (2=4) (3=3) (4=2) (5=1) (ELSE=SYSMIS) INTO M4_T.
 EXECUTE.
 
 RELIABILITY
   /VARIABLES=M1 M2 M3 M4_T M5
   /SCALE('Yardim arama tutumu') ALL
   /MODEL=ALPHA
-  /STATISTICS=DESCRIPTIVE SCALE CORR.
+  /STATISTICS=DESCRIPTIVE SCALE CORR
+  /SUMMARY=TOTAL
+  /MISSING=EXCLUDE.
 \end{lstlisting}
 
 \begin{outputguidebox}
@@ -435,13 +494,16 @@ Yalnız ``Reliability Statistics'' tablosundaki tek katsayıyı raporlamak
 yeterli değildir.
 \end{outputguidebox}
 
-SPSS'in standart \texttt{RELIABILITY} komutu alfa verir; omega için faktör
-modeli kurabilen ek yazılım veya uygun bir R/Python uygulaması gerekir.
+IBM SPSS Statistics 27.0.1 ve sonraki sürümlerde \texttt{RELIABILITY}
+komutunun \texttt{/MODEL=OMEGA} seçeneği de vardır. Bu seçenek tek faktör
+ve ilişkisiz madde hataları varsayar. Kullanılan model ve madde puanlama
+biçimi rapora yazılmalıdır.
 
 \section{Bilimsel raporlama örneği}
 
-Güvenirlik paragrafı; örneklemi, madde sayısını, puanlama işlemini, katsayıyı,
-madde tanılarını ve yorum sınırını birlikte vermelidir:
+Güvenirlik paragrafı örneklemi, madde sayısını, puanlama işlemini, katsayıyı,
+madde tanılarını ve yorum sınırını birlikte verir. Aşağıdaki rapor,
+varsayımsal bir araştırmadan hareketle yazılmıştır.
 
 \begin{quote}
 ``Beş maddelik yardım arama tutumu puanı 120 üniversite öğrencisinde

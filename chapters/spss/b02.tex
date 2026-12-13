@@ -32,7 +32,7 @@ aynı hazırlığı yapıp etiketli dosyayı açar; menü yolu alternatif uygula
 {\raggedright
 \noindent\textbf{Komutların görevi.} \texttt{FREQUENCIES} kategorik değişkenleri sayar; \texttt{DESCRIPTIVES} yalnız yaş ve notu özetler. \texttt{DISPLAY DICTIONARY} veri tanımlarını kontrol etmeyi sağlar.\par}
 
-\par\noindent\begin{minipage}{\linewidth}
+\begin{applicationblock}
 \textbf{Uygulama kodu:} \texttt{b02}. Doğrulanan pilotun veri dosyası:
 \texttt{sav/b01.sav} (\texttt{companion/spss} altında).
 
@@ -49,7 +49,7 @@ DESCRIPTIVES VARIABLES=age g3
  /STATISTICS=MEAN STDDEV MIN MAX.
 \end{lstlisting}
 
-\end{minipage}\par
+\end{applicationblock}
 
 \begin{outputguidebox}
 \textbf{Paylaşılan SPSS çıktısıyla doğrulanan değerler.}
@@ -63,7 +63,7 @@ istatistiğidir; daha geniş bir evrenin ortalaması ayrıca tanımlanmalıdır.
 \end{outputguidebox}
 
 
-\par\noindent\begin{minipage}{\linewidth}
+\begin{applicationblock}
 \subsection{R uygulaması}
 \label{sec:r-gercek-b02}
 
@@ -89,9 +89,9 @@ gösterir; her sütunda eksik değer sayısı sıfırdır. \texttt{n},
 \texttt{mean}, \texttt{sd}, \texttt{min} ve \texttt{max} satırlarını
 ortak tablonun sütunlarıyla eşleştirin. Frekanslar ve yüzdeler de
 paylaşılan çıktıda doğrulanmıştır.
-\end{minipage}\par
+\end{applicationblock}
 
-\par\noindent\begin{minipage}{\linewidth}
+\begin{applicationblock}
 \subsection{Python uygulaması}
 \label{sec:python-b02}
 
@@ -117,7 +117,7 @@ print(d[["age", "g3"]].agg(
 R özetleriyle eşleşir. Paylaşılan çıktıda okul ve cinsiyet kategorileri
 etiketleriyle, yukarıdaki kısa kodda ise sayısal kodlarıyla gösterilir.
 Bu betimsel uygulama bir hipotez testi veya $p$ değeri üretmez.
-\end{minipage}\par
+\end{applicationblock}
 
 \subsection{Sonuçların karşılaştırılması ve ortak rapor}
 12 Eylül 2026'da paylaşılan SPSS ekran görüntüsü ile R ve Python

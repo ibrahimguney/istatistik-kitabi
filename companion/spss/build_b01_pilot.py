@@ -68,6 +68,9 @@ def main():
         for name, digest in manifest.items():
             assert hashlib.sha256(z.read(name)).hexdigest() == digest
     installer = root / 'B01-PAKET-OLUSTUR.py.txt'
+    if not installer.is_file():
+        print(f'Created {archive.relative_to(root)}: {len(contents)} files')
+        return
     template = installer.read_text(encoding='utf-8')
     payload = archive.read_bytes()
     encoded = '\n'.join(textwrap.wrap(base64.b64encode(payload).decode('ascii'), 76))

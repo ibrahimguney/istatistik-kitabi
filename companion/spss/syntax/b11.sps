@@ -1,0 +1,40 @@
+SET DECIMAL=DOT.
+GET DATA /TYPE=TXT
+ /FILE='companion/spss/csv/b11.csv'
+ /ENCODING='UTF8'
+ /ARRANGEMENT=DELIMITED /DELCASE=LINE
+ /DELIMITERS="," /QUALIFIER='"'
+ /FIRSTCASE=2
+ /VARIABLES=id F8.0 school F8.0 sex F8.0 age F8.0
+ studytime F8.0 absences F8.0 g1 F8.0 g2 F8.0
+ g3 F8.0 pass10 F8.0.
+FILTER OFF.
+WEIGHT OFF.
+SPLIT FILE OFF.
+VARIABLE LABELS
+ sex 'Kaynak verideki cinsiyet kategorisi'
+ g1 'Ilk donem matematik notu'
+ g3 'Yil sonu matematik notu'.
+VALUE LABELS sex 1 'F' 2 'M'.
+VARIABLE LEVEL
+ id school sex pass10 (NOMINAL)
+ studytime (ORDINAL)
+ age absences g1 g2 g3 (SCALE).
+FORMATS g1 g3 (F14.9).
+EXECUTE.
+
+EXAMINE VARIABLES=g3 BY sex
+ /PLOT=BOXPLOT /STATISTICS=DESCRIPTIVES
+ /CINTERVAL=95.
+T-TEST GROUPS=sex(1 2) /VARIABLES=g3
+ /CRITERIA=CI(.95).
+COMPUTE fark=g3-g1.
+VARIABLE LABELS fark 'Yil sonu eksi ilk donem notu'.
+VARIABLE LEVEL fark (SCALE).
+FORMATS fark (F14.9).
+EXECUTE.
+EXAMINE VARIABLES=fark
+ /PLOT=BOXPLOT HISTOGRAM
+ /STATISTICS=DESCRIPTIVES /CINTERVAL=95.
+T-TEST PAIRS=g3 WITH g1 (PAIRED)
+ /CRITERIA=CI(.95).

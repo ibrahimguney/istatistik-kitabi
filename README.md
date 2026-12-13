@@ -47,6 +47,16 @@ derlendiğinde de e-kitap profili kullanılır:
 latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 ```
 
+Türkçe belge dili ve yapısal etiketler içeren ekran okuma sürümü için
+TeX Live 2025 veya sonrası ve LuaLaTeX kullanın:
+
+```sh
+latexmk -lualatex -interaction=nonstopmode -halt-on-error main-accessible.tex
+```
+
+Komut `main-accessible.pdf` dosyasını oluşturur. Bu sürümün PDF/UA
+uyumu ayrıca doğrulanmalıdır.
+
 Matbaaya yönelik PDF/X-4 iç blok ve taşmalı kapak için:
 
 ```sh

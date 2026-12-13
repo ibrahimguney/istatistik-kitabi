@@ -19,8 +19,10 @@ yuvarlama yapılmalıdır.
 değişkeni birbiriyle tutarlı biçimde tanımlanmalıdır.
 \item \emph{İpucu:} Sayı biçimine değil, değerlerin taşıdığı anlama bakın.
 \textbf{Yanıt:} Okul türü nominal; yaş ve sınav süresi oran ölçeğinde sürekli;
-öğrenci numarası nominal tanımlayıcı; başarı sırası sıralıdır. Sırasıyla
-frekans, ortalama/medyan, frekans, medyan/yüzdelik ve ortalama/medyan uygundur.
+öğrenci numarası nominal tanımlayıcı; başarı sırası sıralıdır. Okul türü
+frekansla, yaş ve sınav süresi ortalama veya medyanla, başarı sırası ise
+medyan ya da yüzdelikle özetlenebilir. Öğrenci numarası kayıtları ayırt etmek
+için kullanılır.
 \item \emph{İpucu:} Evren özelliği ile örneklem hesabını ayırın.
 \textbf{Yanıt:} İlçedeki bütün öğrencilerin ortalama okuma süresi $\mu$
 parametresi; seçilen öğrencilerin ortalaması $\bar x$ istatistiğidir.
@@ -863,6 +865,22 @@ Cramér $V$ incelenmelidir.
 yanıt değişkenliğinin yaklaşık yüzde 20,3'ünü açıklar.
 \item \emph{İpucu:} Yayılım uydurulan değerle artıyor.
 \textbf{Yanıt:} Sabit hata varyansı (homoskedastisite) varsayımı sorgulanır.
+\ifimoders\else
+\item \emph{İpucu:} Gözlenmeyen öğrencilerin olası sonuçlarını düşünün.
+\textbf{Yanıt:} Düşük notlu katılımcılar daha sık kaybolduğunda geçerli
+son-test puanlarının ortalaması yükselebilir. Grup başına kayıp sayısı ve
+yüzdesiyle birlikte eksik veri senaryolarına duyarlılık raporlanmalıdır.
+\item \emph{İpucu:} Ölçümün sıralı, grupların bağımsız olduğunu kullanın.
+\textbf{Yanıt:} Mann--Whitney testi ile sıra dağılımları karşılaştırılabilir.
+Eşit derecelere ortalama sıra verilir ve test bağları hesaba katar.
+\item \emph{İpucu:} Puanların aynı sırada olması aynı puanları gerektirir mi?
+\textbf{Yanıt:} $r=1$ aynı sıralamayı gösterir. Her puanın 5 puan yükselmesi
+sistematik değişimdir ve mutlak uyumun kusursuz olmadığını gösterir.
+\item \emph{İpucu:} Modellerin iç içe olduğunu ve aynı veriyi kullandığını doğrulayın.
+\textbf{Yanıt:} Klasik model koşullarında kısmi \Fstat testi, iki ek katsayının
+birlikte sıfır olup olmadığını sınar. İki model de geniş modelin gerektirdiği
+aynı tam gözlemlerde kurulmalıdır.
+\fi
 \end{enumerate}
 
 \section*{Üçüncü düzey: genişletilmiş çözüm kontrolü}
@@ -878,11 +896,7 @@ kullanılabilir:
   \item genelleme ve nedensellik sınırını araştırma tasarımına göre yazma.
 \end{enumerate}
 
-\ifimoders
-Örneğin Bölüm~\ref{ch:two-sample}, Alıştırma 13 için
-\else
-Örneğin Bölüm 12, Alıştırma 13 için
-\fi yalnız ``anlamlı değildir'' demek eksiktir.
-Tam yanıt, tahminin 4 puan olduğunu, $[-1;9]$ aralığının sıfırı içerdiğini,
-verinin küçük ters farklardan önemli pozitif farklara kadar geniş bir kümeyle
-uyumlu olduğunu ve sonucun eşitlik kanıtı sayılamayacağını birlikte belirtir.
+Bölüm~\ref{ch:two-sample}'deki grup karşılaştırmalarını yorumlarken örneğin
+fark tahmini 4 puan, yüzde 95 güven aralığı $[-1;9]$ ise tahmini ve aralığı
+birlikte raporlayın. Aralık sıfırı içerir ve küçük ters farklardan daha
+büyük pozitif farklara kadar uzanır. Bu sonuç grupların eşitliğini göstermez.

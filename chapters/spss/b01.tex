@@ -30,7 +30,7 @@ Menü yolu ve aşağıdaki tam komut dosyası alternatif uygulama yollarıdır.
 {\raggedright
 \noindent\textbf{Komutların görevi.} \texttt{DISPLAY DICTIONARY} veri tanımlarını, \texttt{FREQUENCIES} kategori sayımlarını, \texttt{DESCRIPTIVES} nicel özetleri verir.\par}
 
-\par\noindent\begin{minipage}{\linewidth}
+\begin{applicationblock}
 \textbf{Uygulama kodu:} \texttt{b01}. Veri: \texttt{csv/b01.csv};
 komut: \texttt{syntax/b01.sps} (\texttt{companion/spss} altında).
 
@@ -45,7 +45,7 @@ DESCRIPTIVES VARIABLES=age g1 g2 g3
  /STATISTICS=MEAN STDDEV MIN MAX.
 \end{lstlisting}
 
-\end{minipage}\par
+\end{applicationblock}
 
 \begin{outputguidebox}
 \textbf{Çıktıyı okuma ve kontrol.}
@@ -59,7 +59,7 @@ Bu özetler yalnız gözlenen öğrencileri betimler; 395 satır bulunması
 \end{outputguidebox}
 
 
-\par\noindent\begin{minipage}{\linewidth}
+\begin{applicationblock}
 \subsection{R uygulaması}
 \label{sec:r-gercek-b01}
 
@@ -84,9 +84,9 @@ print(sapply(x, function(v) c(n=length(v),
 tablonun sütunlarıyla eşleştirin. Paylaşılan R çıktısındaki frekanslar
 ve bu beş özet doğrulanmıştır; eksik değer sayımları paylaşılan dosyada
 yer almamaktadır.
-\end{minipage}\par
+\end{applicationblock}
 
-\par\noindent\begin{minipage}{\linewidth}
+\begin{applicationblock}
 \subsection{Python uygulaması}
 \label{sec:python-b01}
 
@@ -115,7 +115,7 @@ her sütunda eksik değer sayısı sıfırdır. \texttt{count}, \texttt{mean},
 \texttt{std}, \texttt{min} ve \texttt{max} satırlarını ortak tabloyla
 karşılaştırın. Bu uygulama betimseldir; bir hipotez testi veya $p$ değeri
 üretmez.
-\end{minipage}\par
+\end{applicationblock}
 
 \subsection{Sonuçların karşılaştırılması ve ortak rapor}
 12 Eylül 2026'da paylaşılan SPSS ekran görüntüleri ile R ve Python

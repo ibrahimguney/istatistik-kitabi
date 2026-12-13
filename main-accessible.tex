@@ -1,0 +1,20 @@
+% !TEX program = lualatex
+% Etiketli ekran okuma sürümü. TeX Live 2025 veya sonrası ile derleyin.
+\DocumentMetadata{lang=tr-TR,testphase={phase-II,sec,graphic}}
+\def\EbookBuild{1}
+\def\AccessibleBuild{1}
+% Older LaTeX tagging prototypes parse chapter titles as key lists.
+% Protect punctuation in the short form that is passed to those prototypes.
+\AddToHook{begindocument/end}{%
+  \NewCommandCopy{\AccessibleOriginalPart}{\part}%
+  \NewCommandCopy{\AccessibleOriginalChapter}{\chapter}%
+  \RenewDocumentCommand{\part}{s O{#3} m}{%
+    \IfBooleanTF{#1}{\AccessibleOriginalPart*[{{{#2}}}]{#3}}%
+      {\AccessibleOriginalPart[{{{#2}}}]{#3}}%
+  }%
+  \RenewDocumentCommand{\chapter}{s O{#3} m}{%
+    \IfBooleanTF{#1}{\AccessibleOriginalChapter*[{{{#2}}}]{#3}}%
+      {\AccessibleOriginalChapter[{{{#2}}}]{#3}}%
+  }%
+}
+\input{main.tex}

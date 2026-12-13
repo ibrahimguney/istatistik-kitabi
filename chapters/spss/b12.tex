@@ -43,7 +43,7 @@ belirler. \texttt{CELLS=COUNT EXPECTED ROW SRESID}, gözlenen ve
 beklenen sayımları, satır yüzdelerini ve Pearson hücre artıklarını
 ister.\par}
 
-\par\noindent\begin{minipage}{\linewidth}
+\begin{applicationblock}
 \textbf{Uygulama kodu:} \texttt{b12}. Veri açma ve tanımlama:
 
 \begin{lstlisting}[style=prismSPSS]
@@ -69,9 +69,9 @@ VALUE LABELS
 VARIABLE LEVEL sex pass10 (NOMINAL).
 EXECUTE.
 \end{lstlisting}
-\end{minipage}\par
+\end{applicationblock}
 
-\par\noindent\begin{minipage}{\linewidth}
+\begin{applicationblock}
 \textbf{Frekanslar ve ilişki testi.} Veri açma bloğundan sonra çalıştırın.
 
 \begin{lstlisting}[style=prismSPSS]
@@ -81,7 +81,7 @@ CROSSTABS /TABLES=sex BY pass10
  /STATISTICS=CHISQ PHI
  /CELLS=COUNT EXPECTED ROW SRESID.
 \end{lstlisting}
-\end{minipage}\par
+\end{applicationblock}
 
 \begin{outputguidebox}
 \textbf{Paylaşılan SPSS tablolarıyla doğrulanan değerler.}
@@ -101,7 +101,7 @@ Pearson sonucunun yazılımlar arasında uyuşmadığı anlamına gelmez.
 Bu karşılaştırmada yöntem, sonuçlara göre değiştirilmez.
 \end{outputguidebox}
 
-\par\noindent\begin{minipage}{\linewidth}
+\begin{applicationblock}
 \subsection{R uygulaması}
 \label{sec:r-gercek-b12}
 
@@ -125,7 +125,7 @@ print(c(satir=nrow(veri), sutun=ncol(veri),
   eksik=sum(is.na(veri)), sifir_not=sum(veri$g3 == 0)))
 print(addmargins(tablo))
 \end{lstlisting}
-\end{minipage}\par
+\end{applicationblock}
 
 \textbf{Dosya yolu sorunu yaşarsanız.} İlk satırın yerine aşağıdaki
 komutu çalıştırıp \texttt{b12.csv} dosyasını seçin; sonra kontrol
@@ -137,7 +137,7 @@ Ham CSV dosyası analiz çıktısı değildir. Özellikle
 \texttt{), digits=15)} gibi kapanış satırlarını tek başına çalıştırmayın;
 ilgili \texttt{print} komutunun tamamını seçin.
 
-\par\noindent\begin{minipage}{\linewidth}
+\begin{applicationblock}
 \textbf{Karşılaştırılacak sayısal çıktılar.} Satır yüzdelerinin
 paydaları F için 208, M için 187'dir. \texttt{residuals}, Pearson
 hücre artıklarıdır; R'deki \texttt{stdres} ile aynı değildir.
@@ -162,9 +162,9 @@ dört beklenen sayım, dört Pearson artığı ve son özetin yedi değeri
 yer alır. $\chi^2=1{,}969808570687404$, $p=0{,}160468182571215$
 ve $V=0{,}070617682919937$ bulunmuştur. R burada yeniden
 çalıştırılmamış; kullanıcının paylaştığı çıktı karşılaştırılmıştır.
-\end{minipage}\par
+\end{applicationblock}
 
-\par\noindent\begin{minipage}{\linewidth}
+\begin{applicationblock}
 \subsection{Python uygulaması}
 \label{sec:python-b12}
 
@@ -198,9 +198,9 @@ print(tablo)
 print("Satir toplamlari:", tablo.sum(axis=1).to_dict())
 print("Sutun toplamlari:", tablo.sum(axis=0).to_dict())
 \end{lstlisting}
-\end{minipage}\par
+\end{applicationblock}
 
-\par\noindent\begin{minipage}{\linewidth}
+\begin{applicationblock}
 \textbf{Ayrıntılı çıktı.} Aşağıdaki yazdırma düzeni, paylaşılan
 Python terminal çıktısındaki 13 ondalık basamaklı değerleri verir.
 
@@ -230,7 +230,7 @@ for ad, deger in ozet.items():
 toplamlar SPSS ile aynıdır. $p=0{,}1604681825712$ ve
 $V=0{,}0706176829199$ değerlerini ilgili etiketlerle okuyun.
 Kod ham kayıtları değiştirmez; tablo ayrı bir nesnedir.
-\end{minipage}\par
+\end{applicationblock}
 
 \Needspace{12\baselineskip}
 \subsection{Sonuçların karşılaştırılması ve ortak rapor}

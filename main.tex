@@ -97,6 +97,11 @@
 \usepackage{array}
 \usepackage{multicol}
 \usepackage{graphicx}
+\ifdefined\AccessibleBuild\else
+  \makeatletter
+  \define@key{Gin}{alt}{}
+  \makeatother
+\fi
 \usepackage{float}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,calc,positioning,shapes.geometric}
@@ -107,7 +112,9 @@
 \usepackage{needspace}
 \usepackage[bottom]{footmisc}
 \usepackage{fancyhdr}
-\usepackage{titlesec}
+\ifdefined\AccessibleBuild\else
+  \usepackage{titlesec}
+\fi
 \usepackage{caption}
 \usepackage{emptypage}
 \usepackage{makeidx}
@@ -117,7 +124,9 @@
   \hypersetup{hypertexnames=false}
 \else
   \usepackage[pdfpagelabels=false,hypertexnames=false]{hyperref}
-  \usepackage{hyperxmp}
+  \ifdefined\AccessibleBuild\else
+    \usepackage{hyperxmp}
+  \fi
 \fi
 \usepackage{qrcode}
 \setcitestyle{aysep={,},yysep={;},notesep={; }}
@@ -141,10 +150,14 @@
     pdfsubject={IMO301 İstatistik ve PDR209 Temel İstatistik izlencelerini birleştiren ders kitabı},
     pdfkeywords={istatistik, veri okuryazarlığı, eksik veri, veri kalitesi, çoklu atama, örnekleme, tahmin, güven aralığı, bootstrap, hipotez testi, etki büyüklüğü, t testi, ANOVA, ki-kare, korelasyon, regresyon, parametrik olmayan yöntemler, ölçek güvenirliği, Cronbach alfa, omega},
     pdflang={tr-TR},
-    pdfcopyright={Telif hakkı \BookYear{} İbrahim Güney. Tüm hakları saklıdır.},
-    pdflicenseurl={},
     pdfdisplaydoctitle=true
   }
+  \ifdefined\AccessibleBuild\else
+    \hypersetup{
+      pdfcopyright={Telif hakkı \BookYear{} İbrahim Güney. Tüm hakları saklıdır.},
+      pdflicenseurl={}
+    }
+  \fi
   \ifdefined\EbookBuild
     \hypersetup{
       colorlinks=true,
@@ -184,6 +197,7 @@
 \setcounter{tocdepth}{1}
 \setcounter{secnumdepth}{2}
 
+\ifdefined\AccessibleBuild\else
 \titleformat{\part}[display]
   {\centering\normalfont\sffamily\bfseries\color{PrismBlue}}
   {\Large KISIM \thepart}
@@ -210,6 +224,7 @@
 \titlespacing*{\subsection}{0pt}
   {2.2ex plus 0.6ex minus 0.3ex}
   {0.8ex plus 0.2ex}
+\fi
 
 \captionsetup{
   font=small,
@@ -260,6 +275,13 @@
   belowskip=0.8em
 }
 \lstset{style=prismPython}
+\ifdefined\AccessibleBuild
+  \newenvironment{applicationblock}{\par}{\par}
+\else
+  \newenvironment{applicationblock}
+    {\par\noindent\begin{minipage}{\linewidth}}
+    {\end{minipage}\par}
+\fi
 \lstloadlanguages{R}
 \lstdefinestyle{prismR}{%
   style=prismPython,
@@ -387,11 +409,13 @@
     \BookTitle\par}
   \vspace{0.45cm}
   {\Large \BookSubtitle\par}
-  \vspace{2.2cm}
+  \vspace{0.5cm}
+  {\large\sffamily\bfseries\color{PrismBlue}\BookType\par}
+  \vspace{1.3cm}
   {\Large \BookAuthor\par}
   \vfill
   \IfFileExists{assets/logos/izulogo-temiz.png}{%
-    \includegraphics[height=1.5cm]{assets/logos/izulogo-temiz.png}\par
+    \includegraphics[height=1.5cm,alt={İstanbul Sabahattin Zaim Üniversitesi logosu}]{assets/logos/izulogo-temiz.png}\par
     \vspace{0.45cm}
   }{}
   {\large \BookPublisher\par}

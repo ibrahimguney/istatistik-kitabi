@@ -35,6 +35,8 @@ ikinci veri okuma komutu olarak eklenmez. Küçük yapay öğretim paketleri
 
 ## Çalıştırma
 
+[B01 Windows pilot paketi](b01-windows-spss29-csv.zip) tek ZIP olarak indirilebilir.
+
 Çalışma dizini `companion` klasörünü içeren paket kökü olmalıdır.
 SPSS'te `syntax/bXX.sps` dosyasını açıp tamamını çalıştırın:
 

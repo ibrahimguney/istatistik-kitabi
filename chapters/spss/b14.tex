@@ -45,7 +45,7 @@ açın; önceki bölümün etkin verisiyle devam etmeyin.
 izleyen betimsel işlemde pozitif notları kullanır. İkinci
 \texttt{DESCRIPTIVES}, tüm kayıtlara dönüşü kontrol eder.\par}
 
-\par\noindent\begin{minipage}{\linewidth}
+\begin{applicationblock}
 \textbf{Uygulama kodu:} \texttt{b14}. Veri açma ve tanımlama:
 
 \begin{lstlisting}[style=prismSPSS]
@@ -77,9 +77,9 @@ VARIABLE LEVEL
 FORMATS g1 g3 (F14.9).
 EXECUTE.
 \end{lstlisting}
-\end{minipage}\par
+\end{applicationblock}
 
-\par\noindent\begin{minipage}{\linewidth}
+\begin{applicationblock}
 \textbf{Ana analizler.} Veri açıldıktan sonra çalıştırın.
 
 \begin{lstlisting}[style=prismSPSS]
@@ -96,9 +96,9 @@ CROSSTABS /TABLES=sex BY pass10
 CORRELATIONS /VARIABLES=g1 g3
  /PRINT=TWOTAIL /MISSING=PAIRWISE.
 \end{lstlisting}
-\end{minipage}\par
+\end{applicationblock}
 
-\par\noindent\begin{minipage}{\linewidth}
+\begin{applicationblock}
 \textbf{Ayrı duyarlılık özeti ve geri dönüş.} Bu bloğu bütün olarak
 çalıştırın. \texttt{TEMPORARY} ile ilk \texttt{DESCRIPTIVES}
 arasına \texttt{EXECUTE} veya başka bir analiz komutu eklemeyin.
@@ -111,7 +111,7 @@ DESCRIPTIVES VARIABLES=g3
 DESCRIPTIVES VARIABLES=g3
  /STATISTICS=MEAN STDDEV MIN MAX.
 \end{lstlisting}
-\end{minipage}\par
+\end{applicationblock}
 
 \begin{outputguidebox}
 \textbf{Paylaşılan SPSS çıktısıyla doğrulanan değerler.}
@@ -140,7 +140,7 @@ Ortalamadaki artış sıfırların silinmesini haklı çıkarmaz;
 pozitif notlu alt grup, bütün kayıtlardan farklı bir hedeftir.
 \end{outputguidebox}
 
-\par\noindent\begin{minipage}{\linewidth}
+\begin{applicationblock}
 \subsection{R uygulaması}
 \label{sec:r-gercek-b14}
 
@@ -165,7 +165,7 @@ print(c(satir=nrow(veri), sutun=ncol(veri),
 print(rbind(G1=betimsel(veri$g1), G3=betimsel(veri$g3)),
       digits=15)
 \end{lstlisting}
-\end{minipage}\par
+\end{applicationblock}
 
 \textbf{Dosya yolu sorunu yaşarsanız.} İlk satır yerine aşağıdaki
 komutla \texttt{b14.csv} dosyasını seçin; sonra kontrol bloğundan
@@ -174,7 +174,7 @@ devam edin.
 veri <- read.csv(file.choose())
 \end{lstlisting}
 
-\par\noindent\begin{minipage}{\linewidth}
+\begin{applicationblock}
 \textbf{Ortalama, fark ve test.} İki aralığın etiketlerini ayırt edin.
 
 \begin{lstlisting}[style=prismR]
@@ -192,9 +192,9 @@ print(c(t=unname(test$statistic),
 \textbf{Çıktıyı okuma.} R ekranında iki yönlü
 $p=0{,}0724481981327951$ bulunmuştur. Ortalama aralığının
 her iki sınırından 10 çıkarılınca SPSS'in fark aralığı elde edilir.
-\end{minipage}\par
+\end{applicationblock}
 
-\par\noindent\begin{minipage}{\linewidth}
+\begin{applicationblock}
 \textbf{Kategorik ilişki.} \texttt{correct=FALSE}, süreklilik
 düzeltmesini kapatır; satır ve sütun sıraları açıkça sabitlenir.
 
@@ -219,9 +219,9 @@ print(c(ki_kare=unname(ki_kare$statistic),
 $\chi^2=1{,}969808570687404$, $p=0{,}160468182571215$ ve
 $V=0{,}070617682919937$ vardır. Yüzdelerin paydaları satır
 toplamlarıdır: F için 208, M için 187.
-\end{minipage}\par
+\end{applicationblock}
 
-\par\noindent\begin{minipage}{\linewidth}
+\begin{applicationblock}
 \textbf{Korelasyon, ayrı alt grup ve grafik.} Ana veri korunur.
 
 \begin{lstlisting}[style=prismR]
@@ -242,9 +242,9 @@ boxplot(veri$g3, main="Tum kayitlarda yil sonu notu",
 $p\approx9{,}00143\times10^{-90}$; pozitif notlarda 357 kayıt ve
 11,5238095238095 ortalama görülür. R'nin sayısal ekranları ve kutu
 grafiği incelenmiştir; R bu ortamda yeniden çalıştırılmamıştır.
-\end{minipage}\par
+\end{applicationblock}
 
-\par\noindent\begin{minipage}{\linewidth}
+\begin{applicationblock}
 \subsection{Python uygulaması}
 \label{sec:python-b14}
 
@@ -280,9 +280,9 @@ def tablo_yazdir(baslik, cerceve):
     print(cerceve.to_string(
         float_format=lambda deger: f"{deger:.15g}"))
 \end{lstlisting}
-\end{minipage}\par
+\end{applicationblock}
 
-\par\noindent\begin{minipage}{\linewidth}
+\begin{applicationblock}
 \textbf{Veri kontrolü ve ortalama testi.} Aralıkların yönü aynıdır.
 
 \begin{lstlisting}[style=prismPythonApp]
@@ -305,9 +305,9 @@ yazdir("Tek orneklem testi ve guven araliklari", dict(
 \textbf{Çıktıyı okuma.} Python çıktısında 395 satır, 10 sütun,
 sıfır eksik değer ve 38 sıfır not vardır. Tek örneklem testinin
 iki yönlü $p$ değeri R ile aynı yuvarlanmış sonucu verir.
-\end{minipage}\par
+\end{applicationblock}
 
-\par\noindent\begin{minipage}{\linewidth}
+\begin{applicationblock}
 \textbf{Çapraz tablo ve Pearson testi.} Düzeltme kapalıdır.
 
 \begin{lstlisting}[style=prismPythonApp]
@@ -331,9 +331,9 @@ yazdir("Pearson ki-kare testi", dict(
     min_beklenen=beklenen.min(),
     bes_alti_hucre=int((beklenen < 5).sum())))
 \end{lstlisting}
-\end{minipage}\par
+\end{applicationblock}
 
-\par\noindent\begin{minipage}{\linewidth}
+\begin{applicationblock}
 \textbf{Korelasyon, ayrı alt grup ve grafik.} Tüm kayıtlar korunur.
 
 \begin{lstlisting}[style=prismPythonApp]
@@ -360,7 +360,7 @@ plt.tight_layout(); plt.show()
 için $n=357$, ortalama 11,5238095238095; tüm G3 için $n=395$,
 ortalama 10,4151898734177 görülür. Pozitif alt grupta yeni bir
 anlamlılık testi yapılmamıştır; bu adım yalnız betimsel karşılaştırmadır.
-\end{minipage}\par
+\end{applicationblock}
 
 \Needspace{12\baselineskip}
 \subsection{Sonuçların karşılaştırılması ve ortak rapor}

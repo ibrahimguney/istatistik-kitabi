@@ -32,7 +32,7 @@ aynı hazırlığı yapıp etiketli dosyayı açar; menü yolu alternatif uygula
 {\raggedright
 \noindent\textbf{Komutların görevi.} \texttt{EXAMINE} grafiklerle betimsel özetleri birlikte üretir; \texttt{CINTERVAL=95} ortalamanın güven düzeyidir. Son \texttt{FREQUENCIES} komutu medyanı ayrıca listeler.\par}
 
-\par\noindent\begin{minipage}{\linewidth}
+\begin{applicationblock}
 \textbf{Uygulama kodu:} \texttt{b03}. Doğrulanan pilotun veri dosyası:
 \texttt{sav/b01.sav} (\texttt{companion/spss} altında).
 
@@ -49,7 +49,7 @@ EXAMINE VARIABLES=g3 absences
 FREQUENCIES VARIABLES=g3 /STATISTICS=MEDIAN.
 \end{lstlisting}
 
-\end{minipage}\par
+\end{applicationblock}
 
 \begin{outputguidebox}
 \textbf{Paylaşılan SPSS çıktısıyla doğrulanan değerler.}
@@ -63,7 +63,7 @@ Notlardaki 38 sıfır korunmuştur.
 \end{outputguidebox}
 
 
-\par\noindent\begin{minipage}{\linewidth}
+\begin{applicationblock}
 \subsection{R uygulaması}
 \label{sec:r-gercek-b03}
 
@@ -90,9 +90,9 @@ vardır; tüm sütunların eksik değer sayımları sıfırdır. \texttt{n},
 \texttt{mean}, \texttt{sd}, \texttt{median}, \texttt{min} ve
 \texttt{max} satırlarını ortak tabloyla eşleştirin. Her iki değişkenin
 ortalaması için yüzde 95 güven aralığı ayrıca doğrulanmıştır.
-\end{minipage}\par
+\end{applicationblock}
 
-\par\noindent\begin{minipage}{\linewidth}
+\begin{applicationblock}
 \subsection{Python uygulaması}
 \label{sec:python-b03}
 
@@ -124,7 +124,7 @@ R'deki \texttt{n}, \texttt{std} ise \texttt{sd} satırına karşılık gelir.
 Paylaşılan kontrol betiği aralıkları doğrudan \texttt{stats.t.interval}
 ile hesaplamıştır; yukarıdaki kod aynı tek örneklem $t$ aralığını verir.
 Bu uygulamada sıfır ortalamasına karşı bir test sonucu yorumlanmaz.
-\end{minipage}\par
+\end{applicationblock}
 
 \subsection{Sonuçların karşılaştırılması ve ortak rapor}
 12 Eylül 2026'da paylaşılan SPSS tabloları ve grafikleri, R ve Python
@@ -177,7 +177,7 @@ Bunlar bireysel gözlemlerin değil, ortalamaların aralıklarıdır.\par}
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\linewidth]{companion/outputs/figures/chapter03_star98_distribution.png}
+\includegraphics[width=\linewidth,alt={STAR98 okul bölgelerinin matematikte ulusal medyanı aşma oranlarının dağılımı.}]{companion/outputs/figures/chapter03_star98_distribution.png}
 \caption{B03 için paylaşılan Python histogramları ve kutu grafikleri.
 Üst sıra yıl sonu notunu, alt sıra devamsızlık sayısını gösterir.}
 \label{fig:b03-dogrulanmis-grafikler}

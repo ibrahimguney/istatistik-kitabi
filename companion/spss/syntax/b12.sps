@@ -1,0 +1,27 @@
+SET DECIMAL=DOT.
+GET DATA /TYPE=TXT
+ /FILE='companion/spss/csv/b12.csv'
+ /ENCODING='UTF8'
+ /ARRANGEMENT=DELIMITED /DELCASE=LINE
+ /DELIMITERS="," /QUALIFIER='"'
+ /FIRSTCASE=2
+ /VARIABLES=id F8.0 school F8.0 sex F8.0 age F8.0
+ studytime F8.0 absences F8.0 g1 F8.0 g2 F8.0
+ g3 F8.0 pass10 F8.0.
+FILTER OFF.
+WEIGHT OFF.
+SPLIT FILE OFF.
+VARIABLE LABELS
+ sex 'Kaynak verideki cinsiyet kategorisi'
+ pass10 'Yil sonu notu en az 10'.
+VALUE LABELS
+ sex 1 'F' 2 'M'
+ /pass10 0 '10 puanin alti' 1 '10 ve uzeri'.
+VARIABLE LEVEL sex pass10 (NOMINAL).
+EXECUTE.
+
+FREQUENCIES VARIABLES=sex pass10.
+CROSSTABS /TABLES=sex BY pass10
+ /FORMAT=AVALUE TABLES
+ /STATISTICS=CHISQ PHI
+ /CELLS=COUNT EXPECTED ROW SRESID.

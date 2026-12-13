@@ -4,23 +4,38 @@
 \addcontentsline{toc}{chapter}{R Uygulamalarıyla Çalışma}
 \label{sec:r-guide}
 
-Birleşik sürümdeki 20 bölümün her birinde
-\emph{R ile çözümlü uygulama} başlığı altında soru, çalıştırılabilir kod,
-kontrol değerleri, sonuç yorumu ve yanıtlı bir pekiştirme görevi bulunur.
-R uygulamaları Python ve SPSS içeriklerine ektir; onları kaldırmaz.
+Birleşik sürümdeki R uygulamaları soru, çalıştırılabilir kod, kontrol
+değerleri ve sonuç yorumu içerir. R, Python ve SPSS aynı araştırma
+sorusunu incelemek için kullanılabilecek seçeneklerdir.
 Fonksiyonların ayrıntılı açıklamaları R'nin kendi yardım belgelerinden
 izlenebilir \citep{rstatsmanual}.
 
-Kodlar standart R kurulumu ile gelen işlevleri kullanır; ek paket kurulumu,
-internet bağlantısı veya eksik olabilecek eşlikçi veri dosyaları gerektirmez.
-Her bölümün kodunu üstten alta çalıştırın. Girdiler kod içinde açıkça verilir;
-bunlar bölümdeki küçük örnekler, özet istatistikler veya özellikle belirtilmiş
-öğretim verileridir. Gerçek veri örneğiyle aynı sayıda gözlem içermeyen bir
-R örneği, o gerçek veri analizinin yeniden üretimi olarak sunulmaz.
+Temel kodlar standart R işlevlerini kullanır. Bazı örneklerde veri veya özet
+istatistikler kodun içinde verilir. Kodda \texttt{read.csv()} varsa eşlikçi
+CSV dosyasını indirin ve çalışma dizinini dosya yoluna göre ayarlayın.
+Veri dosyaları elinizdeyse bu örnekleri çevrim dışı çalıştırabilirsiniz.
+
+\begin{itemize}
+  \item \textbf{Bölüm~\ref{ch:reliability}, Ölçek Puanlarının Güvenirliği.}
+  Öğrenci paketindeki \texttt{guvenirlik.csv} dosyasını kullanın.
+  Çalışma dizini CSV'nin bulunduğu \texttt{ornek-01} klasörüdür.
+  \item \textbf{Bölüm~\ref{ch:multiple-regression}, Çoklu Doğrusal Regresyon.}
+  STAR98 örneği \path{companion/data/clean/star98_districts.csv} dosyasını
+  okur. Çalışma dizini \texttt{companion} klasörünü içeren proje köküdür.
+  \item \textbf{Bölüm~\ref{ch:integrated-lab}, Analiz Laboratuvarı.}
+  Öğrenci paketindeki \texttt{ornek-01/veri.csv} dosyasını kullanın.
+  Çalışma dizini CSV'nin bulunduğu \texttt{ornek-01} klasörüdür.
+  Dosyada 16 öğrenci vardır. Grup kodları 1 ve 2'dir.
+\end{itemize}
+
+\texttt{companion/spss/csv/} yolunu kullanan ortak literatür örneklerini
+proje kökünden çalıştırın. R'deki \texttt{getwd()} komutu çalışma dizinini,
+\texttt{file.exists("veri.csv")} ise bu örnek dosyanın o dizinde bulunup
+bulunmadığını gösterir. Dosya adını çalıştığınız örneğe göre değiştirin.
 
 \begin{enumerate}
   \item Kodu R konsoluna veya bir R betiğine alın; basılı satır numaralarını kopyalamayın.
-  \item Önce girdileri ve değişken türlerini, sonra testin yönünü ve fark tanımını kontrol edin.
+  \item Kodu üstten alta çalıştırın. Önce girdileri ve değişken türlerini, sonra testin yönünü ve fark tanımını kontrol edin.
   \item Sayısal çıktıyı çözüm kutusuyla karşılaştırın; yuvarlamayı yalnız raporlama aşamasında yapın.
   \item Grafik üreten kodlarda grafik penceresini inceleyin; tek başına anlamlılık kararıyla yetinmeyin.
   \item Çalışmanın sonunda \texttt{sessionInfo()} ile R ve paket sürümlerini kaydedin.
@@ -31,5 +46,5 @@ sonlu sayıda tekrardan çıkan değerlerle tam eşit olmak zorunda değildir;
 R ve Python aynı tohumla aynı rastgele örneklemi üretmeyebilir. Özet
 istatistiklerden yapılan testler ham gözlemlerin dağılımını denetleyemez.
 Bu nedenle her çözümde sayısal sonucun yanında varsayımlar ve yorum sınırları
-ayrıca açıklanmıştır. Güvenirlik bölümünde alfa ek paket olmadan hesaplanır;
-omega için kullanılan isteğe bağlı paket komutu ayrıca işaretlenmiştir.
+ayrıca açıklanmıştır. Güvenirlik bölümündeki alfa hesabı ve varsayımsal
+omega örneği standart R ile çalışır.

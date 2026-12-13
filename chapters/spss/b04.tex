@@ -73,7 +73,7 @@ ortak çekimler içerir; bağımsız iki grup gibi test edilmez.
 \end{outputguidebox}
 
 
-\par\noindent\begin{minipage}{\linewidth}
+\begin{applicationblock}
 \subsection{R uygulaması}
 \label{sec:r-gercek-b04}
 
@@ -101,9 +101,9 @@ par(mfrow=c(1, 1))
 gösterir; her sütunda eksik değer sayısı sıfırdır. \texttt{n},
 \texttt{mean}, \texttt{sd}, \texttt{min} ve \texttt{max} satırları
 ortak tabloda özetlenmiştir. Buradaki \texttt{n}, tekrar sayısıdır.
-\end{minipage}\par
+\end{applicationblock}
 
-\par\noindent\begin{minipage}{\linewidth}
+\begin{applicationblock}
 \subsection{Python uygulaması}
 \label{sec:python-b04}
 
@@ -134,7 +134,7 @@ plt.tight_layout(); plt.show()
 üç sütun ve her sütunda sıfır eksik değer vardır. \texttt{count}, R'deki
 \texttt{n}; \texttt{std} ise \texttt{sd} satırına karşılık gelir.
 Bu uygulama bir hipotez testi veya $p$ değeri üretmez.
-\end{minipage}\par
+\end{applicationblock}
 
 \subsection{Sonuçların karşılaştırılması ve ortak rapor}
 12 Eylül 2026'da paylaşılan SPSS tablosu ve histogramları, R ve Python
@@ -168,7 +168,7 @@ kaç çekimden hesaplandığını belirtir.\par}
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\linewidth]{companion/outputs/figures/chapter04_sampling_means.png}
+\includegraphics[width=\linewidth,alt={Farklı örneklem büyüklükleri için ortalama dağılımları. Örneklem büyüdükçe ortalamaların yayılımı daralıyor.}]{companion/outputs/figures/chapter04_sampling_means.png}
 \caption{B04 için paylaşılan Python histogramları ve normal eğriler.
 Sol panel 5, sağ panel 30 çekimin ortalamalarını gösterir;
 yatay ve düşey ölçekler ortaktır.}
