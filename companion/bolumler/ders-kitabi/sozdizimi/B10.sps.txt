@@ -5,10 +5,10 @@
 
 * ---- B10: PlantGrowth tek yönlü ANOVA ----.
 GET DATA /TYPE=TXT
- /FILE='companion/spss/csv/plantgrowth.csv'
+ /FILE='PlantGrowth.csv'
  /DELCASE=LINE /DELIMITERS="," /ARRANGEMENT=DELIMITED
  /FIRSTCASE=2 /IMPORTCASE=ALL
- /VARIABLES=weight F4.2 group A4.
+ /VARIABLES=rownames F2.0 weight F4.2 group A4.
 DATASET NAME PlantGrowth WINDOW=FRONT.
 AUTORECODE VARIABLES=group /INTO group_n.
 VALUE LABELS group_n 1 'Kontrol' 2 'Uygulama 1' 3 'Uygulama 2'.
