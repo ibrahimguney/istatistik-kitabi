@@ -1,7 +1,7 @@
 {
   "algorithm": "SHA-256",
   "files": {
-    "README.md": "e138a352bead79b24f41945ec0ab8634a464d4ebcf6b8ee509a0992d394899f8",
+    "README.md": "8cd74e5e2481314975059d89da6df1df27e82530abb3e28c5e8b55db8c8923cd",
     "r/bolum-01.R": "de8a68460a3c58dec6c09d043daf3fa19a6c30b7faf109bd01f9063cd84e10a7",
     "r/bolum-02.R": "9ed3338365247bd11e6c6dfa54c85fd8de90efeed3b6d7fd72b5849d9ff45b01",
     "r/bolum-03.R": "df7bf6a7961965c4a26564d23509f56012ba62aea54d5ca74a63f9ba501b3d27",
@@ -23,7 +23,7 @@
     "sozdizimi/B02.sps.txt": "05745029f0946109df42a1dd05fe544769121609aae2f6a54a8b109016fd4c98",
     "sozdizimi/B03.sps.txt": "22cec63d69eea3e6fb81bd9454ae742a7161914e92179ec677e0dab8ee1f7c38",
     "sozdizimi/B04.sps.txt": "19d083dd01d706ef3e7b5120c71bb335f8b83b4329d1e452624d2e845b14a134",
-    "sozdizimi/B05.sps.txt": "f416d40663d8da8cfffb14ec989ba253ec61d45a201f11a510deb86a9a3939c4",
+    "sozdizimi/B05.sps.txt": "f57908c62a7f7743f0824aa5ff741df32907eab0e50887b0e3569f4d18a21fd9",
     "sozdizimi/B06.sps.txt": "79feeae4a48888e6694acc309b24375540127ce4c5966aae16b22688c8ca0c07",
     "sozdizimi/B09.sps.txt": "ac605c6e0430e392e24add5752aa038d638e3c7687850cd3a080918e65ee7fc4",
     "sozdizimi/B10.sps.txt": "83c0e8e621f0c428cc1afbbee06bf8266cc603cdf59d320e2f43203c79e70fa2",
@@ -35,6 +35,7 @@
     "sozdizimi/B16.sps.txt": "e633718ad1be6517c0e8b0cf50b0d570dac79ffbd602bfe43f8234cf04102a97",
     "sozdizimi/B17.sps.txt": "238d13fb38fdc56b32721b176bb326d8de04ca6a06955b5abd59fc2c4e390fce",
     "veri/PlantGrowth.csv": "d1738e182d566ed045ce9a492671fc8f793ea33f42aaaa5b499b18e9438ee7fc",
+    "veri/b04.csv": "30b1cef70e82d1a602d86b60966d3fea32222b7e72f9454fafc0410f024a5984",
     "veri/hsb2.csv": "ad954e83343397cb6b6766de24b1453353345f08cfaf3b58590700ff70cd490b",
     "veri/hsb2.sav": "ed523c3eda00f547fdef7c11a88bb6d29241f299006a862c76dc34011ec95007",
     "veri/student-mat.csv": "659f3984643c2def53ba5e49f551c6ce3657039f9c25306cacb8f43b818a5190",

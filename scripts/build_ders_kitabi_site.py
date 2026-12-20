@@ -75,6 +75,8 @@ def kitap_paneli(n, pre):
         h += dosya(f'{DK}/veri/hsb2.sav', 'hsb2 · SPSS .sav', pre)
     if n == 10:
         h += dosya(f'{DK}/veri/PlantGrowth.csv', 'PlantGrowth · CSV', pre)
+    if n == 5:
+        h += dosya(f'{DK}/veri/b04.csv', 'B04 benzetim tekrarları · CSV', pre)
     h += '</div>' + dosya('downloads/ders-kitabi.zip', 'Bütün kitap kodları ve veriler · ZIP', pre) + '</section>'
     return h
 
