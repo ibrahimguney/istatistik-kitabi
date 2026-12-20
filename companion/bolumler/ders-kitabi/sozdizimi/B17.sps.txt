@@ -1,0 +1,13 @@
+* Encoding: UTF-8.
+* İstatistik — Ders Kitabı, Bölüm 17: Bootstrap ve Rastgeleleştirme Yöntemleri.
+* Kitaptaki IBM SPSS sözdizimi blokları, kitaptaki sırayla.
+* Önce B01 ile veri açılmalıdır (DATASET NAME StudentMath); veri dosyaları ../veri klasöründedir.
+
+* ---- B17: bootstrap ile bağımsız örneklem t testi ----.
+SET RNG=MT MTINDEX=2026.
+BOOTSTRAP
+ /SAMPLING METHOD=SIMPLE
+ /VARIABLES TARGET=G3 INPUT=sex
+ /CRITERIA CILEVEL=95 CITYPE=BCA NSAMPLES=10000
+ /MISSING USERMISSING=EXCLUDE.
+T-TEST GROUPS=sex('F' 'M') /VARIABLES=G3 /CRITERIA=CI(.95).

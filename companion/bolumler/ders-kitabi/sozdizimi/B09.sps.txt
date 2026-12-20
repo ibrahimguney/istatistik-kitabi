@@ -1,0 +1,11 @@
+* Encoding: UTF-8.
+* İstatistik — Ders Kitabı, Bölüm 9: Ortalamaların Karşılaştırılması: t Testleri.
+* Kitaptaki IBM SPSS sözdizimi blokları, kitaptaki sırayla.
+* Önce B01 ile veri açılmalıdır (DATASET NAME StudentMath); veri dosyaları ../veri klasöründedir.
+
+* ---- B09: üç $t$ testi ----.
+DATASET ACTIVATE StudentMath.
+T-TEST /TESTVAL=10 /VARIABLES=G3 /CRITERIA=CI(.95) /ES DISPLAY(TRUE).
+AUTORECODE VARIABLES=school /INTO school_n.
+T-TEST GROUPS=school_n(1 2) /VARIABLES=G3 /CRITERIA=CI(.95) /ES DISPLAY(TRUE).
+T-TEST PAIRS=G2 WITH G1 (PAIRED) /CRITERIA=CI(.95) /ES DISPLAY(TRUE).

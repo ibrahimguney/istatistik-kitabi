@@ -1,0 +1,14 @@
+dosya,degisken,anlam,birim,duzey,eksik_kurali
+hsb2.csv,id,Ogrenci kimlik numarasi,sira,nominal,yok
+hsb2.csv,female,Cinsiyet 0=erkek 1=kiz,kod,nominal,yok
+hsb2.csv,race,Irk/etnik koken 1=hispanik 2=asyali 3=afrikali-amerikali 4=beyaz,kod,nominal,yok
+hsb2.csv,ses,Sosyoekonomik duzey 1=dusuk 2=orta 3=yuksek,kod,ordinal,yok
+hsb2.csv,schtyp,Okul turu 1=devlet 2=ozel,kod,nominal,yok
+hsb2.csv,prog,Program 1=genel 2=akademik 3=mesleki,kod,nominal,yok
+hsb2.csv,read,Okuma standart test puani,puan,scale,yok
+hsb2.csv,write,Yazma standart test puani,puan,scale,yok
+hsb2.csv,math,Matematik standart test puani,puan,scale,yok
+hsb2.csv,science,Fen standart test puani,puan,scale,yok
+hsb2.csv,socst,Sosyal bilgiler standart test puani,puan,scale,yok
+student-mat.csv,(33 degisken),Ozgun UCI dosyasi; noktali virgulle ayrilmis; degisken tanimlari kitabin Ortak Veri bolumunde,,,yok
+PlantGrowth.csv,weight/group,R datasets paketindeki PlantGrowth verisi (Dobson 1983),,,yok

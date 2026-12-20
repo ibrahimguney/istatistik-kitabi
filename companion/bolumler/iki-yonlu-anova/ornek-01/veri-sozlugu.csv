@@ -1,0 +1,5 @@
+dosya,degisken,anlam,birim,duzey,eksik_kurali
+veri.csv,id,Yapay sira numarasi (kaynak dosyadaki satir sirasi),sira,nominal,kabul edilmez
+veri.csv,sex,Ogrencinin cinsiyeti F=kiz M=erkek,etiket,nominal,kabul edilmez
+veri.csv,Medu,Annenin egitimi 0=yok 1=ilkokul 2=ortaokul 3=lise 4=yuksekogretim,kod,ordinal,kabul edilmez
+veri.csv,G3,Yil sonu matematik notu (0-20; 0 degerleri kaynakta oldugu gibi korunur),puan,scale,kabul edilmez

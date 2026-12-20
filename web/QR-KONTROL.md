@@ -1,5 +1,16 @@
 # Bölüm sonu karekodları
 
+## Ders kitabı (17 bölüm) — 20 Aralık 2026
+
+*İstatistik — Ders Kitabı*nın bölüm sonu karekodları
+`https://ibrahimguney.github.io/istatistik-kitabi/kitap/bNN/` adresini kullanır
+(NN = 01–17). Kitap PDF'inden 17 karekod görüntüden çözüldü ve her biri kendi
+bölüm sayfasıyla eşleşti. Sayfalar `scripts/build_ders_kitabi_site.py` ile
+`web/ders-kitabi.json` dosyasındaki bölüm başlıklarından üretilir.
+
+Aşağıdaki kayıt önceki 20 bölümlük birleşik düzene aittir; o düzenin
+`bolumler/bNN` sayfaları korunmuştur.
+
 23 Eylül 2026 güncellemesi, birleşik kitabın 20 ana bölümünü kapsar.
 
 `frontmatter/bolum-paketleri.tex` içindeki `\bolumbaglantisi` makrosu bölüm sayacından iki basamaklı numarayı üretir. Örnek: bölüm 3 için `https://ibrahimguney.github.io/istatistik-kitabi/bolumler/b03/index.html`. QR, tıklanabilir başlık ve basılı URL aynı hedefi kullanır. Kaynak LaTeX bağlantısı ikincil bağlantı olarak korunur.

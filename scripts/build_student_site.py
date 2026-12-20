@@ -13,7 +13,7 @@ GH = 'https://github.com/ibrahimguney/istatistik-kitabi'
 TITLES = ['İstatistiksel düşünme, veri ve araştırma','Grafiksel ve sayısal betimleme','Eksik veri ve veri kalitesi','Örnekleme yöntemleri ve yanlılık','Örnekleme dağılımları','Normal dağılım, standart puanlar ve MLT','Nokta tahmini','Güven aralıkları','Bootstrap ve rastgeleleştirme','Hipotez testleri, hata, güç ve etki','Tek, bağımsız ve eşleştirilmiş t testleri','ANOVA ve grup karşılaştırmaları','Kategorik veri ve ki-kare','Korelasyon','Basit doğrusal regresyon','Parametrik olmayan yöntemler','Ölçek puanlarının güvenirliği','Çoklu doğrusal regresyon','Bütünleştirici veri analizi laboratuvarı','Genel değerlendirme ve yöntem seçimi']
 PACKAGES = [['b01','b02'],['b03'],['eksik-veri'],['b06'],['b04'],['b05'],['b07'],['b08'],['bootstrap'],['b09','b10'],['b10','b11'],['anova'],['b12'],['b13'],['b13'],['nonparametrik'],['guvenirlik'],['coklu-regresyon'],['laboratuvar'],['b14']]
 # Portable archives include all inputs and instructions for the four new packages.
-NEW_PACKAGES = ['eksik-veri','nonparametrik','guvenirlik','laboratuvar']
+NEW_PACKAGES = ['eksik-veri','nonparametrik','guvenirlik','laboratuvar','iki-yonlu-anova','ders-kitabi']
 (ROOT/'downloads').mkdir(exist_ok=True)
 for slug in NEW_PACKAGES:
     base=ROOT/'companion/bolumler'/slug
@@ -27,6 +27,11 @@ for slug in NEW_PACKAGES:
 GROUPS = ['Veri ve betimleme','Örnekleme ve tahmin','İstatistiksel çıkarım','İlişki ve modelleme','Genel değerlendirme']
 SOURCES = re.findall(r'\\input\{(chapters/[^}]+)\}', (ROOT/'main.tex').read_text())
 assert len(SOURCES)==len(TITLES)==20
+# Önceki 20 bölümlük düzen -> ders kitabı (17 bölüm) karşılığı
+LEGACY_MAP={1:'b01',2:'b03',3:'e1',4:'b02',5:'b05',6:'b04',7:'b06',8:'b06',9:'b17',10:'b07',11:'b09',12:'b10',13:'b14',14:'b11',15:'b12',16:'b13',17:'b13',18:'b16',19:'b13',20:'e2'}
+KITAP=json.loads((ROOT/'web/ders-kitabi.json').read_text())
+LEGACY_LABEL={f"b{c['n']:02}":f"Bölüm {c['n']} · {c['title']}" for c in KITAP['chapters']}
+LEGACY_LABEL.update({'e1':'Ek 1 · Eksik veri ve veri kalitesi','e2':'Ek 2 · Genel değerlendirme ve yöntem seçimi'})
 
 def level(n,course):
     if n==19:return 'Uygulama'
@@ -58,7 +63,9 @@ for n,title in enumerate(TITLES,1):
     sections=re.findall(r'\\section\*?\{([^{}]+)\}',raw)
     sections=[re.sub(r'\\[a-zA-Z]+\s*','',x).replace('$','') for x in sections]
     outline='<ul>'+''.join('<li>'+e(x)+'</li>' for x in sections)+'</ul>' if sections else ''
-    content=f'''<a class="back" href="../../index.html#bolumler">← Bütün bölümler</a><section class="chapter-hero"><p class="eyebrow">BÖLÜM {n:02} / {e(GROUPS[group(n)])}</p><h1>{e(title)}</h1><div class="tags"><span>IMO301 · {level(n,'imo')}</span><span>PDR209 · {level(n,'pdr')}</span></div></section><div class="detail-grid"><article><section class="panel"><h2>Bu bölümde</h2>{outline}{ghlink(source,'Kitaptaki bölüm kaynağını aç (LaTeX)')}</section>'''
+    yeni=LEGACY_MAP[n]
+    hedef=f'../../kitap/{yeni}/index.html' if yeni.startswith('b') else f'../../kitap/ekler/{yeni}/index.html'
+    content=f'''<a class="back" href="../../onceki-duzen.html">← Önceki 20 bölümlük düzen</a><section class="panel"><p class="note"><strong>Bu sayfa kitabın önceki 20 bölümlük birleşik düzenine aittir.</strong> Ders kitabının (17 bölüm) güncel sayfası: <a href="{hedef}">{e(LEGACY_LABEL[yeni])} →</a></p></section><section class="chapter-hero"><p class="eyebrow">BÖLÜM {n:02} / {e(GROUPS[group(n)])}</p><h1>{e(title)}</h1><div class="tags"><span>IMO301 · {level(n,'imo')}</span><span>PDR209 · {level(n,'pdr')}</span></div></section><div class="detail-grid"><article><section class="panel"><h2>Bu bölümde</h2>{outline}{ghlink(source,'Kitaptaki bölüm kaynağını aç (LaTeX)')}</section>'''
     if not packages:
         content+='<section class="panel"><h2>Okuma ve çalışma</h2><p>Bu bölüm için henüz bağımsız bir indirme paketi eşleştirilmedi. Kitaptaki anlatım, örnekler ve alıştırmalar bölüm kaynağında bulunuyor.</p><p>Okurken kullanılan değişkenleri, yöntemin varsayımlarını ve sonuçların nasıl raporlandığını not edin.</p></section>'
     for package in packages:
@@ -90,6 +97,8 @@ for n,title in enumerate(TITLES,1):
 body='''<section class="hero"><div><p class="eyebrow">İBRAHİM GÜNEY / BİRLEŞİK KİTAP</p><h1>Veriyi anla.<br>Kanıtla düşün.</h1><p class="lead">Veri okuryazarlığından istatistiksel çıkarıma.<br>İki ders, ortak bir kitap; bölüm bölüm uygulama.</p><a class="primary" href="#bolumler">Çalışmaya başla <span>↓</span></a></div><div class="hero-art" aria-hidden="true"><span class="art-label">ÖRNEKTEN EVRENE</span><svg viewBox="0 0 360 230"><g stroke="currentColor" opacity=".18"><path d="M20 180H340 M20 130H340 M20 80H340 M20 30H340 M80 20V200 M180 20V200 M280 20V200"/></g><path d="M20 180 C90 180 110 35 180 35 S270 180 340 180" fill="none" stroke="currentColor" stroke-width="3"/><path d="M110 155 Q145 35 180 35 Q215 35 250 155 L250 180 H110Z" fill="currentColor" opacity=".12"/><circle cx="180" cy="35" r="6" fill="currentColor"/><path d="M180 45V185" stroke="currentColor" stroke-dasharray="4 7"/></svg><div class="art-bottom"><span>20 bölüm</span><span>R · Python · SPSS</span></div></div></section>
 <section class="intro" id="baslangic"><div><span class="step">01 / OKU</span><p>Kitabındaki bölümü seç.</p></div><div><span class="step">02 / UYGULA</span><p>Veriyi indir, kodu çalıştır.</p></div><div><span class="step">03 / YORUMLA</span><p>Alıştırmayla kendini dene.</p></div></section>
 <section id="bolumler"><div class="section-heading"><div><p class="eyebrow">BÖLÜM REHBERİ</p><h2>Nereden devam edelim?</h2></div><p>Kitabın güncel 20 bölümlük sırasıyla.</p></div><div class="controls"><fieldset><legend>Ders rotası</legend><div class="route-buttons"><button type="button" data-course="all" aria-pressed="true">Bütün kitap</button><button type="button" data-course="imo" aria-pressed="false">IMO301</button><button type="button" data-course="pdr" aria-pressed="false">PDR209</button></div></fieldset><div><label for="search">Bölüm ara</label><input id="search" type="search" placeholder="Örn. güven aralıkları, ANOVA…"></div><div><label for="group">Konu alanı</label><select id="group"><option value="all">Tüm konular</option>'''+''.join(f'<option value="{i}">{g}</option>' for i,g in enumerate(GROUPS))+'''</select></div></div><p id="route-note" class="note">Bütün bölümler kitap sırasıyla gösteriliyor. Ders seçerek temel, destek ve ileri okuma etiketlerini görebilirsiniz.</p><p id="results" class="small" aria-live="polite">20 bölüm</p><div class="chapters">'''+''.join(cards)+'''</div><p id="empty" hidden>Bu aramayla eşleşen bölüm yok. Aramayı veya konu filtresini değiştirin.</p><noscript><p>Arama ve ders seçimi için JavaScript gerekir. Tüm bölüm bağlantıları aşağıdaki sırayla kullanılabilir.</p></noscript></section><section class="bottom-note"><h2>Kitap ve uygulamalar birlikte.</h2><p>Bu alan kitabın uygulama rehberidir. PDF yayımları ve kaynak dosyaları için proje deposunu kullanabilirsiniz.</p><div class="bottom-links"><a href="'''+GH+'''/releases">Yayımlar ↗</a><a href="'''+GH+'''">Kitap deposu ↗</a></div></section>'''
-(ROOT/'index.html').write_text(shell('Çalışma alanı',body))
+body=body.replace('<p class="eyebrow">İBRAHİM GÜNEY / BİRLEŞİK KİTAP</p>','<p class="eyebrow">ÖNCEKİ 20 BÖLÜMLÜK BİRLEŞİK DÜZEN</p>').replace('href="bolumler/','href="bolumler/')
+(ROOT/'onceki-duzen.html').write_text(shell('Önceki 20 bölümlük düzen',body))
 (ROOT/'.nojekyll').write_text('')
-print('Built home page and 20 chapter pages.')
+print('Built legacy overview and 20 legacy chapter pages.')
+exec((ROOT/'scripts/build_ders_kitabi_site.py').read_text())

@@ -1,0 +1,11 @@
+* Encoding: UTF-8.
+* İstatistik — Ders Kitabı, Bölüm 4: Normal Dağılım, Standart Puanlar ve Olasılık.
+* Kitaptaki IBM SPSS sözdizimi blokları, kitaptaki sırayla.
+* Önce B01 ile veri açılmalıdır (DATASET NAME StudentMath); veri dosyaları ../veri klasöründedir.
+
+* ---- B03a: standart puan ve normallik ----.
+DESCRIPTIVES VARIABLES=G3 /SAVE /STATISTICS=MEAN STDDEV.
+COMPUTE p_normal = CDF.NORMAL(15, 10.42, 4.58).
+EXAMINE VARIABLES=G3
+ /PLOT HISTOGRAM NPPLOT
+ /STATISTICS DESCRIPTIVES.

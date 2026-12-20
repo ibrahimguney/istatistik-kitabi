@@ -1,0 +1,18 @@
+{
+  "algorithm": "SHA-256",
+  "files": {
+    "DOGRULAMA.md": "dd1cc1a532c06db308f39fcfed8cc45f6fed099d67ba627c5be85b6767122ea9",
+    "README.md": "f53f38e9e5f7bb2479f0584df9cfae89dab53dd56f70f6708464b7d86759518c",
+    "alistirmalar.md": "3669f1d34fb44a53096a335e125f19cfbf7cc83e97f78929773cdb102b3ac44c",
+    "cozumler.md": "2722a1f86bf6f73a02475561d513a9ac5efcd8ed4fb6ee6759b4d9b61392f87d",
+    "ornek-01/README.md": "485914d94127340e4740e7426a73c8019f756b4b9998812c951935d4b1123681",
+    "ornek-01/analiz.sps.txt": "1918197016918e9101cdfbc1baf7d5947d13933ffa885b979e09a1e4584ccef5",
+    "ornek-01/beklenen-sonuclar.csv": "35c75a30b48f008ccbf3be9232405986e3deab982e3d3500702abc9313ce815f",
+    "ornek-01/ciktilar/python/etkilesim.png": "ed3a9db0a22989b2774f559d98bbd907f009fba7d15cdd124d4361ecbc15dd6d",
+    "ornek-01/cozum.R": "6a4138b44b65a211a367231b74ba078a05a72ade556b9b2515dc8c934c3a5c85",
+    "ornek-01/cozum.md": "eccdf326a2047e140c3c7852d976a1a6fa2f2af4886438f0a36cbf1d20785609",
+    "ornek-01/cozum.py": "7a47ee64a43287fe25867836fb73d239fd287e7cb799f3b7a1e6a7fc6db4a0b3",
+    "ornek-01/veri-sozlugu.csv": "0ac6ca89bcf22fef372764526d414ac7188fa91071679bf05407435d01867dd9",
+    "ornek-01/veri.csv": "82642edd710e843870d6ac9a5eb21ea28457810038b3bf9310ba524cfb2c39ac"
+  }
+}

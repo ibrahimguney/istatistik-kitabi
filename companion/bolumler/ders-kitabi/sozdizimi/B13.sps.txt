@@ -1,0 +1,26 @@
+* Encoding: UTF-8.
+* İstatistik — Ders Kitabı, Bölüm 13: Bütünleştirici PDR Veri Analizi ve Bilimsel Raporlama.
+* Kitaptaki IBM SPSS sözdizimi blokları, kitaptaki sırayla.
+* Önce B01 ile veri açılmalıdır (DATASET NAME StudentMath); veri dosyaları ../veri klasöründedir.
+
+* ---- B13: parametrik olmayan testler ----.
+NPTESTS /INDEPENDENT TEST (G3) GROUP (school_n) MANN_WHITNEY.
+NPTESTS /RELATED TEST (G1 G2) WILCOXON.
+NPTESTS /INDEPENDENT TEST (G3) GROUP (studytime) KRUSKAL_WALLIS(COMPARE=PAIRWISE).
+NPAR TESTS /FRIEDMAN=G1 G2 G3 /STATISTICS DESCRIPTIVES.
+ONEWAY G3 BY studytime /STATISTICS WELCH.
+
+* ---- Güvenirlik: ters puanlama ve alfa ----.
+FREQUENCIES VARIABLES=E1 E2 E3 E4 E5 /STATISTICS=MINIMUM MAXIMUM.
+RECODE E1 E2 (1=6) (2=5) (3=4) (4=3) (5=2) (6=1) INTO E1_T E2_T.
+COUNT gecerli_madde=E1 E2 E3 E4 E5 (1 THRU 6).
+FREQUENCIES VARIABLES=gecerli_madde.
+TEMPORARY.
+SELECT IF (gecerli_madde=5).
+RELIABILITY
+ /VARIABLES=E1_T E2_T E3 E4 E5
+ /SCALE("SAPA disadonukluk") ALL
+ /MODEL=ALPHA
+ /STATISTICS=DESCRIPTIVE SCALE CORR
+ /SUMMARY=TOTAL MEANS VARIANCE CORR
+ /MISSING=EXCLUDE.

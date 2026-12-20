@@ -1,0 +1,32 @@
+* Encoding: UTF-8.
+* İstatistik — Ders Kitabı, Bölüm 6: Nokta Tahmini, Güven Aralıkları ve Belirsizlik.
+* Kitaptaki IBM SPSS sözdizimi blokları, kitaptaki sırayla.
+* Önce B01 ile veri açılmalıdır (DATASET NAME StudentMath); veri dosyaları ../veri klasöründedir.
+
+* ---- Özetlerden $t$ aralığı ----.
+DATA LIST FREE /n ortalama stdsapma.
+BEGIN DATA
+120 43.6 9.8
+END DATA.
+COMPUTE sh=stdsapma/SQRT(n).
+COMPUTE df=n-1.
+COMPUTE kritik=IDF.T(.975,df).
+COMPUTE hata_payi=kritik*sh.
+COMPUTE alt=ortalama-hata_payi.
+COMPUTE ust=ortalama+hata_payi.
+FORMATS ortalama stdsapma sh kritik hata_payi alt ust (F8.3).
+LIST VARIABLES=n ortalama stdsapma sh df kritik hata_payi alt ust.
+
+* ---- B05: ortalama ve oran için \%95 GA ----.
+DATASET ACTIVATE StudentMath.
+EXAMINE VARIABLES=G3 /STATISTICS DESCRIPTIVES /CINTERVAL 95 /PLOT NONE.
+* Wilson aralığı (formülle; menü: One-Sample Proportions).
+AGGREGATE /OUTFILE=* MODE=ADDVARIABLES /n=N(pass10) /k=SUM(pass10).
+COMPUTE p=k/n.
+COMPUTE z=IDF.NORMAL(.975,0,1).
+COMPUTE merkez=(p+z**2/(2*n))/(1+z**2/n).
+COMPUTE yari=z*SQRT(p*(1-p)/n+z**2/(4*n**2))/(1+z**2/n).
+COMPUTE alt=merkez-yari.
+COMPUTE ust=merkez+yari.
+FORMATS p alt ust (F6.3).
+LIST VARIABLES=n k p alt ust /CASES=FROM 1 TO 1.

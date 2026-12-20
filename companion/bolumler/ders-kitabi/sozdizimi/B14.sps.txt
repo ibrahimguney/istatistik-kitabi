@@ -1,0 +1,15 @@
+* Encoding: UTF-8.
+* İstatistik — Ders Kitabı, Bölüm 14: Kategorik Veriler ve Ki-Kare Testleri.
+* Kitaptaki IBM SPSS sözdizimi blokları, kitaptaki sırayla.
+* Önce B01 ile veri açılmalıdır (DATASET NAME StudentMath); veri dosyaları ../veri klasöründedir.
+
+* ---- B14: çapraz tablo, ki-kare ve uyum iyiliği ----.
+DATASET ACTIVATE StudentMath.
+CROSSTABS /TABLES=sex BY studytime
+ /STATISTICS=CHISQ PHI
+ /CELLS=COUNT EXPECTED ROW ASRESID.
+RECODE G3 (10 THRU HIGHEST=1) (ELSE=0) INTO pass10.
+CROSSTABS /TABLES=higher BY pass10
+ /STATISTICS=CHISQ PHI RISK /CELLS=COUNT ROW.
+* Uyum iyiliği (hsb2 verisi).
+NPAR TESTS /CHISQUARE=prog /EXPECTED=EQUAL.

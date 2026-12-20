@@ -1,0 +1,27 @@
+* Encoding: UTF-8.
+* İki yönlü (faktöriyel) ANOVA — cinsiyet x annenin eğitimi, G3.
+* Çalışma dizinini bu klasör yapın; uzantıyı .sps olarak değiştirerek çalıştırın.
+GET DATA /TYPE=TXT /FILE='veri.csv' /DELCASE=LINE /DELIMITERS=","
+  /ARRANGEMENT=DELIMITED /FIRSTCASE=2
+  /VARIABLES=id F4.0 sex A1 Medu F1.0 G3 F2.0.
+DATASET NAME iki_yonlu WINDOW=FRONT.
+VALUE LABELS Medu 0 'yok' 1 'ilkokul' 2 'ortaokul' 3 'lise' 4 'yuksekogretim'.
+
+* Tek yönlü (yalnız cinsiyet).
+UNIANOVA G3 BY sex /METHOD=SSTYPE(3) /PRINT=DESCRIPTIVE /DESIGN=sex.
+
+* İki yönlü, Tip III.
+UNIANOVA G3 BY sex Medu
+ /METHOD=SSTYPE(3)
+ /PLOT=PROFILE(Medu*sex)
+ /EMMEANS=TABLES(sex*Medu) COMPARE(sex) ADJ(BONFERRONI)
+ /PRINT=DESCRIPTIVE ETASQ HOMOGENEITY
+ /DESIGN=sex Medu sex*Medu.
+
+* Duyarlılık: Medu 0 grubu Medu 1 ile birleştirilir.
+RECODE Medu (0=1) (ELSE=COPY) INTO Medu4.
+UNIANOVA G3 BY sex Medu4
+ /METHOD=SSTYPE(3)
+ /POSTHOC=Medu4(TUKEY)
+ /PRINT=ETASQ HOMOGENEITY
+ /DESIGN=sex Medu4 sex*Medu4.

@@ -1,0 +1,37 @@
+* Encoding: UTF-8.
+* İstatistik — Ders Kitabı, Bölüm 5: Örnekleme Değişkenliği, Dağılımlar ve Standart Hata.
+* Kitaptaki IBM SPSS sözdizimi blokları, kitaptaki sırayla.
+* Önce B01 ile veri açılmalıdır (DATASET NAME StudentMath); veri dosyaları ../veri klasöründedir.
+
+* ---- 5000 örneklemlik benzetim ----.
+SET SEED=2026.
+INPUT PROGRAM.
+LOOP tekrar=1 TO 5000.
+  COMPUTE toplam=0.
+  LOOP j=1 TO 25.
+    COMPUTE x=RV.NORMAL(50,10).
+    COMPUTE toplam=toplam+x.
+  END LOOP.
+  COMPUTE ortalama=toplam/25.
+  END CASE.
+END LOOP.
+END FILE.
+END INPUT PROGRAM.
+DESCRIPTIVES VARIABLES=ortalama /STATISTICS=MEAN STDDEV MIN MAX.
+GRAPH /HISTOGRAM(NORMAL)=ortalama.
+
+* ---- B04: hazır benzetim tekrarlarını özetleme ----.
+SET DECIMAL=DOT.
+GET DATA /TYPE=TXT
+ /FILE='companion/spss/csv/b04.csv'
+ /ENCODING='UTF8' /ARRANGEMENT=DELIMITED /DELCASE=LINE
+ /DELIMITERS="," /QUALIFIER='"' /FIRSTCASE=2
+ /VARIABLES=rep F8.0 ort5 F20.12 ort30 F20.12.
+FILTER OFF. WEIGHT OFF. SPLIT FILE OFF.
+VARIABLE LABELS rep 'Benzetim tekrar numarasi'
+ ort5 '5 cekimin ortalamasi' ort30 '30 cekimin ortalamasi'.
+VARIABLE LEVEL rep (NOMINAL) ort5 ort30 (SCALE).
+EXECUTE.
+DESCRIPTIVES VARIABLES=ort5 ort30 /STATISTICS=MEAN STDDEV MIN MAX.
+GRAPH /HISTOGRAM(NORMAL)=ort5.
+GRAPH /HISTOGRAM(NORMAL)=ort30.

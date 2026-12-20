@@ -1,0 +1,20 @@
+* Encoding: UTF-8.
+* İstatistik — Ders Kitabı, Bölüm 2: Ölçme Düzeyleri, Veri Türleri ve Örnekleme.
+* Kitaptaki IBM SPSS sözdizimi blokları, kitaptaki sırayla.
+* Önce B01 ile veri açılmalıdır (DATASET NAME StudentMath); veri dosyaları ../veri klasöründedir.
+
+* ---- B02: okul tabakalarından orantılı seçim ----.
+DATASET ACTIVATE StudentMath.
+SET SEED=2026.
+* Her okul için tabaka içinde rastgele sıra.
+COMPUTE u = RV.UNIFORM(0,1).
+SORT CASES BY school u.
+* Okul içinde sıra numarası.
+COMPUTE sira = 1.
+IF (school = LAG(school)) sira = LAG(sira) + 1.
+COMPUTE secildi = (school = 'GP' AND sira <= 35) OR (school = 'MS' AND sira <= 5).
+COMPUTE agirlik = 0.
+IF (secildi AND school = 'GP') agirlik = 349/35.
+IF (secildi AND school = 'MS') agirlik = 46/5.
+EXECUTE.
+FREQUENCIES VARIABLES=secildi.
