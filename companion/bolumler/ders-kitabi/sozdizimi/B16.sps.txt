@@ -1,0 +1,17 @@
+* Encoding: UTF-8.
+* İstatistik — Ders Kitabı, Bölüm 16: Çoklu Doğrusal Regresyon.
+* Kitaptaki IBM SPSS sözdizimi blokları, kitaptaki sırayla.
+* Önce B01 ile veri açılmalıdır (DATASET NAME StudentMath); veri dosyaları ../veri klasöründedir.
+
+* ---- B16: hiyerarşik çoklu regresyon (hsb2) ----.
+REGRESSION
+ /DESCRIPTIVES MEAN STDDEV CORR
+ /STATISTICS COEFF OUTS CI(95) R ANOVA COLLIN TOL CHANGE
+ /DEPENDENT math
+ /METHOD=ENTER read write
+ /METHOD=ENTER science
+ /SCATTERPLOT=(*ZRESID ,*ZPRED)
+ /RESIDUALS HISTOGRAM(ZRESID) NORMPROB(ZRESID)
+ /SAVE COOK ZRESID.
+RECODE prog (2=1) (ELSE=0) INTO akademik.
+RECODE prog (3=1) (ELSE=0) INTO mesleki.

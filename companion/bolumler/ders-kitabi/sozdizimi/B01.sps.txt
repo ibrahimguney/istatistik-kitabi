@@ -1,0 +1,54 @@
+* Encoding: UTF-8.
+* İstatistik — Ders Kitabı, Bölüm 1: İstatistiksel Düşünme, Veri ve Araştırma Süreci.
+* Kitaptaki IBM SPSS sözdizimi blokları, kitaptaki sırayla.
+* Önce B01 ile veri açılmalıdır (DATASET NAME StudentMath); veri dosyaları ../veri klasöründedir.
+
+* ---- Küçük veri matrisini girme ve ilk denetim ----.
+DATA LIST LIST /id grup uyum_on uyum_son oturum.
+BEGIN DATA
+101 1 42 55 4
+102 1 51 57 3
+103 0 48 49 0
+104 0 54 52 0
+END DATA.
+VALUE LABELS grup 0 'Karsilastirma' 1 'Program'.
+FREQUENCIES VARIABLES=grup.
+DESCRIPTIVES VARIABLES=uyum_on uyum_son oturum
+ /STATISTICS=MEAN STDDEV MIN MAX.
+
+* ---- B01: veri açma ve tanımlama ----.
+GET DATA
+ /TYPE=TXT
+ /FILE='student-mat.csv'
+ /ENCODING='UTF8'
+ /DELCASE=LINE
+ /DELIMITERS=";"
+ /QUALIFIER='"'
+ /ARRANGEMENT=DELIMITED
+ /FIRSTCASE=2
+ /VARIABLES=
+ school A2 sex A1 age F2.0 address A1 famsize A3 Pstatus A1
+ Medu F1.0 Fedu F1.0 Mjob A8 Fjob A8 reason A10 guardian A6
+ traveltime F1.0 studytime F1.0 failures F1.0
+ schoolsup A3 famsup A3 paid A3 activities A3 nursery A3
+ higher A3 internet A3 romantic A3
+ famrel F1.0 freetime F1.0 goout F1.0 Dalc F1.0 Walc F1.0
+ health F1.0 absences F3.0 G1 F2.0 G2 F2.0 G3 F2.0.
+DATASET NAME StudentMath WINDOW=FRONT.
+
+VALUE LABELS studytime
+ 1 '2 saatten az' 2 '2-5 saat' 3 '5-10 saat' 4 '10 saatten fazla'.
+VARIABLE LEVEL
+ school sex address famsize Pstatus Mjob Fjob reason guardian
+ schoolsup famsup paid activities nursery higher internet
+ romantic (NOMINAL)
+ /Medu Fedu traveltime studytime failures famrel freetime
+ goout Dalc Walc health (ORDINAL)
+ /age absences G1 G2 G3 (SCALE).
+COMPUTE pass10 = (G3 >= 10).
+VARIABLE LEVEL pass10 (NOMINAL).
+EXECUTE.
+DISPLAY DICTIONARY.
+FREQUENCIES VARIABLES=school sex studytime higher.
+DESCRIPTIVES VARIABLES=age absences G1 G2 G3
+ /STATISTICS=MEAN STDDEV MIN MAX.

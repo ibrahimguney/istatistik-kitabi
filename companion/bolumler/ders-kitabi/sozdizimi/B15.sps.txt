@@ -1,0 +1,13 @@
+* Encoding: UTF-8.
+* İstatistik — Ders Kitabı, Bölüm 15: İki Yönlü (Faktöriyel) Varyans Analizi.
+* Kitaptaki IBM SPSS sözdizimi blokları, kitaptaki sırayla.
+* Önce B01 ile veri açılmalıdır (DATASET NAME StudentMath); veri dosyaları ../veri klasöründedir.
+
+* ---- B15: iki yönlü ANOVA ----.
+UNIANOVA G3 BY sex Medu
+ /METHOD=SSTYPE(3)
+ /POSTHOC=Medu(TUKEY)
+ /PLOT=PROFILE(Medu*sex)
+ /EMMEANS=TABLES(sex*Medu) COMPARE(sex) ADJ(BONFERRONI)
+ /PRINT=DESCRIPTIVE ETASQ HOMOGENEITY
+ /DESIGN=sex Medu sex*Medu.

@@ -1,0 +1,488 @@
+{
+ "parts": {
+  "1": "Veri, Araştırma ve Betimleme",
+  "4": "Olasılık, Örnekleme Değişkenliği ve Tahmin",
+  "7": "İstatistiksel Çıkarım ve Grup Karşılaştırmaları",
+  "11": "İlişki, Modelleme ve Bütünleştirici Uygulama",
+  "14": "Genişletilmiş Yöntemler"
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "title": "İstatistiksel Düşünme, Veri ve Araştırma Süreci",
+   "sections": [
+    "PDR vakası: Üniversiteye uyum programı",
+    "İstatistik neden yalnızca hesaplama değildir?",
+    "Araştırma probleminden araştırma sorusuna",
+    "Temel kavramlar",
+    "Yapıdan ölçülebilir değişkene",
+    "Araştırma tasarımını tanımak",
+    "İstatistiksel araştırma döngüsü",
+    "Veri matrisi ve kod kitabı",
+    "Örnekleme ve yanlılık",
+    "Etik ve eleştirel veri okuryazarlığı",
+    "Çözümlü araştırma planı",
+    "Gerçek veri laboratuvarı: Student Performance verisini tanımak",
+    "Bölüm sonu çözümlü problemler"
+   ],
+   "objectives": [
+    "bir PDR problemini betimsel, karşılaştırmalı, ilişkisel veya yordayıcı bir araştırma sorusuna dönüştürmek",
+    "yapı, değişken ve işlemsel tanım arasındaki ilişkiyi açıklamak",
+    "evren, örneklem, analiz birimi, parametre ve istatistiği bir örnek üzerinde ayırt etmek",
+    "araştırma tasarımının veri toplama ve yorumlama üzerindeki etkisini açıklamak",
+    "veri toplama ve raporlama kararlarını etik ve eleştirel biçimde değerlendirmek"
+   ],
+   "exercises": 9
+  },
+  {
+   "n": 2,
+   "title": "Ölçme Düzeyleri, Veri Türleri ve Örnekleme",
+   "sections": [
+    "Değişken türleri ve ölçme düzeyleri",
+    "Örnekleme çerçevesi ve kapsam hatası",
+    "Olasılıklı örnekleme yöntemleri",
+    "Olasılıksız örnekleme",
+    "Yanlılık kaynakları",
+    "Örneklem hacmi ve temsil",
+    "Çözümlü senaryo",
+    "Yazılım uygulaması: Rastgele ve tabakalı seçim",
+    "Çözümlü problemler"
+   ],
+   "objectives": [
+    "değişken türlerini ve ölçme düzeylerini uygun özetlerle eşleştirmek",
+    "hedef evren, örnekleme çerçevesi ve örneklem arasındaki farkı açıklamak",
+    "araştırma bağlamına uygun örnekleme yöntemini seçmek ve gerekçelendirmek",
+    "basit rastgele, sistematik, tabakalı, küme ve çok aşamalı örneklemeyi ayırt etmek",
+    "seçilme olasılığı, örnekleme ağırlığı ve tasarım etkisini temel düzeyde hesaplamak",
+    "kümeleşme, yanıtlamama ve kapsam hatasının sonuçlarını değerlendirmek"
+   ],
+   "exercises": 12
+  },
+  {
+   "n": 3,
+   "title": "Verilerin Grafiksel ve Sayısal Betimlenmesi",
+   "sections": [
+    "PDR vakası: Akademik kaygı verisini ilk kez görmek",
+    "Önce veri yapısını tanımak",
+    "Frekans, oran ve yüzde",
+    "Merkezi eğilim ölçüleri",
+    "Yayılım ölçüleri",
+    "Sınıflandırılmış verilerde yer ve yayılma ölçüleri",
+    "Dağılım biçimi ve aykırı değerler",
+    "Adım adım çözümlü PDR örneği",
+    "SPSS ile uygulama adımları",
+    "Yanıltıcı grafiklerden kaçınma",
+    "Bilimsel raporlama örneği",
+    "Gerçek veri laboratuvarı: G3 ve devamsızlık",
+    "Bölüm sonu çözümlü problemler"
+   ],
+   "objectives": [
+    "değişken türüne uygun frekans tablosu ve grafik seçmek",
+    "ortalama, medyan ve modu veri yapısına göre hesaplamak ve yorumlamak",
+    "açıklık, çeyrekler arası açıklık, varyans ve standart sapmayı ayırt etmek",
+    "sınıflandırılmış verilerden yaklaşık yer ve yayılma ölçüleri hesaplamak",
+    "dağılımın biçimini, çarpıklığını ve aykırı değer adaylarını incelemek",
+    "grafik ve sayısal özetleri birlikte kullanarak APA 7 standardında bir betimleme yazmak"
+   ],
+   "exercises": 10
+  },
+  {
+   "n": 4,
+   "title": "Normal Dağılım, Standart Puanlar ve Olasılık",
+   "sections": [
+    "PDR vakası: Farklı ölçeklerdeki puanları karşılaştırmak",
+    "Olasılığın istatistiksel çıkarımdaki rolü",
+    "Normal dağılım",
+    "Normal eğri altında olasılık",
+    "Standart puan",
+    "Dağılımın normalliğini değerlendirmek",
+    "Gerçek veri laboratuvarı: G3 için standart puan ve normallik",
+    "Çözümlü uygulamalar"
+   ],
+   "objectives": [
+    "olasılığın temel kurallarını ve rassal değişken kavramını açıklamak",
+    "normal dağılımın merkez, yayılım, simetri ve alan özelliklerini açıklamak",
+    "ham puanı z ve T puanına dönüştürerek göreli konumu yorumlamak",
+    "standart puan ile yüzdelik sırasını birbirinden ayırmak",
+    "normal eğri altındaki alanları tablo ve yazılımla olasılık olarak hesaplamak",
+    "bir dağılımın normal modele uygunluğunu grafiklerle değerlendirmek"
+   ],
+   "exercises": 8
+  },
+  {
+   "n": 5,
+   "title": "Örnekleme Değişkenliği, Dağılımlar ve Standart Hata",
+   "sections": [
+    "Örnekleme değişkenliği",
+    "İstatistik ve örnekleme dağılımı",
+    "Tam sayımlı çözümlü örnek",
+    "Ham veri dağılımı ile örnekleme dağılımı",
+    "Benzetimle örnekleme dağılımı",
+    "Sayısal bir karşılaştırma",
+    "Yanlılık ile değişkenliği ayırmak",
+    "Merkezi Limit Teoremi",
+    "Karekök yasası",
+    "Çözümlü problemler",
+    "Gerçek veri laboratuvarı: G3 ortalamalarının örnekleme dağılımı"
+   ],
+   "objectives": [
+    "örnekleme değişkenliği ile yanlılığı ayırt etmek",
+    "ham veri dağılımı ile örnekleme dağılımını karşılaştırmak",
+    "örneklem ortalaması ve oranının merkezini ve standart hatasını hesaplamak",
+    "bir örnekleme dağılımını tam sayım veya benzetimle oluşturmak",
+    "Merkezi Limit Teoreminin koşullarını ve karekök yasasını açıklamak"
+   ],
+   "exercises": 15
+  },
+  {
+   "n": 6,
+   "title": "Nokta Tahmini, Güven Aralıkları ve Belirsizlik",
+   "sections": [
+    "PDR vakası: Yalnızlık düzeyi ne kadar hassas tahmin edildi?",
+    "Parametre, tahmin edici ve tahmin",
+    "Sık kullanılan nokta tahminleri",
+    "Nokta tahmininden aralık tahminine",
+    "Ortalama için güven aralığı",
+    "Güven düzeyinin doğru anlamı",
+    "Güven düzeyi ve aralık genişliği",
+    "Ortalama aralığının dayandığı koşullar",
+    "Bir oran için güven aralığı",
+    "İki grup veya iki zaman arasındaki fark",
+    "Sıfır değeri, etki büyüklüğü ve uygulamalı önem",
+    "Aralık genişliğini belirleyen etkenler",
+    "Hedeflenen hata payına göre örneklem hacmi",
+    "SPSS ile güven aralıkları",
+    "Gerçek veri laboratuvarı: Ortalama not ve geçme oranı",
+    "Bir güven aralığını değerlendirirken",
+    "Bölüm sonu çözümlü problemler"
+   ],
+   "objectives": [
+    "parametre, tahmin edici ve nokta tahminini ayırt etmek",
+    "güven aralığının tahmin, standart hata, kritik değer ve hata payı bileşenlerini açıklamak",
+    "güven düzeyi ile gözlenen güven aralığını birbirinden ayırmak ve doğru yorumlamak",
+    "ortalama, oran ve iki grup farkı için uygun güven aralığını kurup yorumlamak",
+    "aralık genişliğini örneklem hacmi, değişkenlik, güven düzeyi ve araştırma tasarımıyla ilişkilendirmek",
+    "güven aralığını sıfır değeri ve uygulamada önemli etki sınırlarıyla birlikte değerlendirmek",
+    "örneklem hacmini hedeflenen hata payına göre yaklaşık olarak planlamak",
+    "güven aralıklarını yazılım çıktılarında tanıyıp APA 7 standardında raporlamak"
+   ],
+   "exercises": 12
+  },
+  {
+   "n": 7,
+   "title": "Hipotez Testlerinin Mantığı ve Hata Türleri",
+   "sections": [
+    "PDR vakası: Danışmanlık programı işe yarıyor mu?",
+    "Araştırma sorusundan sınanabilir hipoteze",
+    "Hipotez testinin mantığı",
+    "Test istatistiği ve p-değeri",
+    "Anlamlılık düzeyi ve karar dili",
+    "Güven aralığı ile test arasındaki ilişki",
+    "Tip I ve Tip II hata",
+    "Test gücü",
+    "Tek ve çift yönlü test",
+    "Bölüm sonu çözümlü problemler"
+   ],
+   "objectives": [
+    "araştırma sorusunu hedef parametre üzerinden sıfır ve alternatif hipoteze dönüştürmek",
+    "test istatistiğini ve p-değerini doğru biçimde tanımlamak ve yaygın yanlış yorumları düzeltmek",
+    "anlamlılık düzeyi, istatistiksel karar ve bilimsel yorum arasındaki farkı açıklamak",
+    "Tip I ve Tip II hatayı PDR bağlamında yorumlamak ve test gücüyle ilişkilendirmek",
+    "tek ve çift yönlü test seçimini araştırma planına göre gerekçelendirmek",
+    "güven aralığı ile hipotez testi arasındaki ilişkiyi kullanmak"
+   ],
+   "exercises": 10
+  },
+  {
+   "n": 8,
+   "title": "Etki Büyüklüğü, Güven Aralığı ve p-Değerini Birlikte Yorumlamak",
+   "sections": [
+    "Etki büyüklüğü",
+    "İstatistiksel anlamlılık ve uygulamalı önem",
+    "Çoklu test sorunu",
+    "Gerçek veri laboratuvarı: Sekiz karşılaştırma, bir aile",
+    "Seçici analiz ve araştırmacı esnekliği",
+    "Test varsayımları ve sağlamlık",
+    "SPSS ile hipotez testi çıktısını okuma",
+    "Bütünleştirici karar örneği",
+    "Bir hipotez testini değerlendirirken"
+   ],
+   "objectives": [
+    "istatistiksel anlamlılık ile uygulamalı önemi ayırt etmek",
+    "ham fark ve standartlaştırılmış etki büyüklüğünü hesaplamak ve bağlam içinde yorumlamak",
+    "tahmin, güven aralığı ve p-değerini birlikte değerlendirmek",
+    "çoklu test ve seçici raporlama risklerini tanımak; Bonferroni, Holm ve yanlış keşif oranı düzeltmelerini uygulamak",
+    "bir PDR bulgusunu belirsizliği ve yorum sınırlarıyla APA 7 standardında raporlamak"
+   ],
+   "exercises": 8
+  },
+  {
+   "n": 9,
+   "title": "Ortalamaların Karşılaştırılması: t Testleri",
+   "sections": [
+    "PDR vakası: Üç farklı ortalama sorusu",
+    "t testlerinin ortak mantığı",
+    "Tek örneklem t testi",
+    "Bağımsız örneklem t testi",
+    "Eşleştirilmiş örneklem t testi",
+    "Eşleştirilmiş tasarımda dikkat edilmesi gerekenler",
+    "Hangi t testi kullanılmalı?",
+    "Varsayımlar ve veri inceleme",
+    "Aykırı değer ve duyarlılık analizi",
+    "Parametrik olmayan seçenekler",
+    "Etki büyüklüğü ve ham fark",
+    "Örneklem hacmi ve güç",
+    "SPSS ile uygulama ve çıktı okuma",
+    "Gerçek veri laboratuvarı: Üç t testi",
+    "Üç örnek raporlama kalıbı",
+    "Bir t testi araştırmasını değerlendirirken",
+    "Bölüm sonu çözümlü problemler"
+   ],
+   "objectives": [
+    "araştırma tasarımına göre tek örneklem, bağımsız örneklem ve eşleştirilmiş örneklem t testini seçmek",
+    "her test için hedef parametreyi ve hipotezleri açıkça yazmak",
+    "test istatistiği, serbestlik derecesi, p-değeri ve güven aralığını birlikte yorumlamak",
+    "bağımsız gruplarda klasik ve Welch t testini ayırt etmek ve Welch testini gerekçelendirmek",
+    "eşleştirilmiş testte analizin neden fark puanları üzerinden yürütüldüğünü açıklamak",
+    "bağımsızlık, dağılım biçimi, aykırı değer ve varyans yapısını uygun biçimde değerlendirmek",
+    "Cohen d, d_z ve ham ortalama farkıyla uygulamalı önemi tartışmak",
+    "yazılım çıktılarından APA 7 standardında eksiksiz bir bulgu raporu oluşturmak"
+   ],
+   "exercises": 16
+  },
+  {
+   "n": 10,
+   "title": "Varyans Analizi ve Grup Karşılaştırmaları",
+   "sections": [
+    "PDR vakası: Üç destek programını karşılaştırmak",
+    "Neden çok sayıda t testi yerine ANOVA?",
+    "Tek yönlü ANOVA modeli",
+    "Değişkenliğin ayrıştırılması",
+    "Adım adım çözümlü ANOVA",
+    "ANOVA varsayımları",
+    "Varyans eşitsizliği ve Welch ANOVA",
+    "Aykırı değerler ve duyarlılık",
+    "Genel testten sonra hangi gruplar farklı?",
+    "Post-hoc sonuçlarının yorumu",
+    "Etki büyüklüğü",
+    "İstatistiksel ve uygulamalı önem",
+    "Güç ve örneklem hacmi",
+    "ANOVA ne zaman yeterli değildir?",
+    "Kruskal–Wallis ve sağlam seçenekler",
+    "SPSS ile ANOVA uygulaması",
+    "Bir ANOVA araştırmasını değerlendirirken",
+    "Gerçek veri laboratuvarı: PlantGrowth",
+    "Bölüm sonu çözümlü problemler"
+   ],
+   "objectives": [
+    "üç veya daha fazla grup için neden tek yönlü varyans analizine gereksinim duyulduğunu açıklamak",
+    "ANOVA modelindeki grup içi ve gruplar arası değişkenliği ayırt etmek",
+    "kareler toplamı, serbestlik derecesi, ortalama kare ve F istatistiğini hesaplamak ve yorumlamak",
+    "genel F testi ile planlı ve post-hoc karşılaştırmaların farklı rollerini açıklamak",
+    "klasik ANOVA ile Welch ANOVA arasında veri yapısına uygun seçim yapmak",
+    "eta-kare ve omega-kare etki büyüklüklerini hesaplamak ve bağlam içinde yorumlamak",
+    "bağımsızlık, normallik, varyans benzerliği ve aykırı değer koşullarını değerlendirmek",
+    "yazılım çıktılarından APA 7 standardında eksiksiz bir ANOVA bulgusu raporlamak"
+   ],
+   "exercises": 15
+  },
+  {
+   "n": 11,
+   "title": "Korelasyon: İlişkinin Yönü ve Büyüklüğü",
+   "sections": [
+    "PDR vakası: Uyku süresi ve akademik kaygı",
+    "İlk adım: Saçılım grafiği",
+    "Kovaryanstan korelasyona",
+    "Pearson korelasyonunun özellikleri",
+    "Adım adım PDR örneği",
+    "Korelasyon büyüklüğünü yorumlamak",
+    "Açıklanan varyans ve yanlış yorumlar",
+    "Spearman sıra korelasyonu",
+    "Doğrusal olmayan ve tekdüze olmayan ilişkiler",
+    "Aykırı ve etkili gözlemler",
+    "Ranj daralması",
+    "Alt gruplar ve yanıltıcı toplam korelasyon",
+    "Ölçüm güvenirliği ve korelasyon",
+    "Korelasyon ve nedensellik",
+    "Kısmi korelasyon ve kontrol yanılgısı",
+    "Çok sayıda korelasyon ve seçici raporlama",
+    "Pearson korelasyonu için koşullar",
+    "SPSS ile korelasyon analizi",
+    "Gerçek veri laboratuvarı: Notlar, devamsızlık ve çalışma süresi",
+    "Bir korelasyon araştırmasını değerlendirirken",
+    "Bölüm sonu çözümlü problemler"
+   ],
+   "objectives": [
+    "iki değişken arasındaki ilişkiyi saçılım grafiğinde yön, biçim, güç ve aykırı değer bakımından incelemek",
+    "kovaryans ile Pearson korelasyonunun mantığını açıklamak",
+    "Pearson ve Spearman korelasyonları arasında veri yapısına uygun seçim yapmak",
+    "korelasyon katsayısı, güven aralığı, p-değeri ve örneklem hacmini birlikte yorumlamak",
+    "doğrusal olmayan ilişki, aykırı değer, ranj daralması ve alt grup karışımının korelasyona etkisini tanımak",
+    "korelasyon ile açıklanan varyans oranını birbirinden ayırmak",
+    "gözlenen ilişkiyi nedensellik iddiasına dönüştürmeden alternatif açıklamalar üretmek",
+    "yazılım çıktılarından APA 7 standardında bir korelasyon raporu oluşturmak"
+   ],
+   "exercises": 16
+  },
+  {
+   "n": 12,
+   "title": "Basit Doğrusal Regresyon",
+   "sections": [
+    "PDR vakası: Uyku süresinden kaygı puanını yordamak",
+    "İlişkiden doğrusal modele",
+    "Kesme ve eğim katsayısını yorumlamak",
+    "En küçük kareler doğrusu",
+    "Korelasyon ile regresyon arasındaki bağlantı",
+    "Eğim için çıkarım",
+    "Değişkenliğin ayrıştırılması ve model uyumu",
+    "Genel F testi",
+    "Uydurulan değer, güven aralığı ve tahmin aralığı",
+    "Ekstrapolasyon",
+    "Artıklarla model kontrolü",
+    "Regresyon varsayımları",
+    "Aykırı, yüksek kaldıraçlı ve etkili gözlemler",
+    "Değişen varyans ve sağlam standart hatalar",
+    "Doğrusal olmayan ilişki",
+    "Eksik veri ve ölçüm hatası",
+    "Öngörü ile açıklama ve nedenselliği ayırmak",
+    "Modelin yeni veride değerlendirilmesi",
+    "SPSS ile doğrusal regresyon",
+    "Bütünleştirici sonuç yorumu",
+    "Gerçek veri laboratuvarı: Birinci dönem notundan yıl sonu notunu yordamak",
+    "Bir regresyon araştırmasını değerlendirirken",
+    "Bölüm sonu çözümlü problemler"
+   ],
+   "objectives": [
+    "basit doğrusal regresyonda yanıt, açıklayıcı değişken, katsayı ve hata terimini ayırt etmek",
+    "kesme ve eğim katsayılarını değişkenlerin özgün birimleriyle yorumlamak",
+    "en küçük kareler doğrusunun nasıl seçildiğini ve artıkların rolünü açıklamak",
+    "eğim için standart hata, hipotez testi ve güven aralığını birlikte değerlendirmek",
+    "belirlilik katsayısı ile artık standart hatasını model uyumunun farklı yönleri olarak yorumlamak",
+    "ortalama yanıt güven aralığı ile bireysel tahmin aralığını ayırt etmek",
+    "doğrusallık, sabit varyans, bağımsızlık, normallik ve etkili gözlem koşullarını grafiklerle tanılamak",
+    "öngörü, ilişki ve nedensel etki kavramlarını karıştırmadan sonuçları APA 7 standardında raporlamak"
+   ],
+   "exercises": 16
+  },
+  {
+   "n": 13,
+   "title": "Bütünleştirici PDR Veri Analizi ve Bilimsel Raporlama",
+   "sections": [
+    "PDR vakası: Analizden gerekçeli rapora",
+    "Araştırma sorusu ve yöntem seçimi",
+    "Varsayımlar ve veri denetimi",
+    "Parametrik olmayan alternatiflere giriş",
+    "Gerçek veri laboratuvarı: Parametrik ve parametrik olmayan sonuçları karşılaştırmak",
+    "Ölçek güvenirliğine giriş",
+    "Gerçek veriyle çıktı okuma: SAPA maddeleri",
+    "Yazılım çıktısından APA 7 raporuna",
+    "Etik yorum ve son teslim ürünü"
+   ],
+   "objectives": [
+    "araştırma sorusunu, veri yapısını ve analiz yöntemini eşleştirmek",
+    "temel varsayımları grafikler ve araştırma tasarımıyla değerlendirmek",
+    "gerektiğinde uygun parametrik olmayan alternatifi seçmek ve hedef hipotezin nasıl değiştiğini açıklamak",
+    "ters puanlama, Cronbach alfa ve madde tanılarını temel düzeyde yorumlamak",
+    "yazılım çıktısını APA 7 standardında bir yöntem–bulgu–sınırlılık metnine dönüştürmek",
+    "belirsizliği, etik sınırlamaları ve genelleme sınırını raporlamak"
+   ],
+   "exercises": 10
+  },
+  {
+   "n": 14,
+   "title": "Kategorik Veriler ve Ki-Kare Testleri",
+   "sections": [
+    "PDR vakası: Çalışma alışkanlığı cinsiyete göre değişiyor mu?",
+    "Kategorik veriyi özetlemek",
+    "Ki-kare test ailesinde doğru soruyu seçmek",
+    "Uyum iyiliği testi",
+    "Bağımsızlık testi",
+    "Uygulama koşulları",
+    "Etki büyüklüğü",
+    "İki çarpı iki tablo: Yükseköğrenim hedefi ve geçme durumu",
+    "IBM SPSS ile çapraz tablo ve ki-kare",
+    "Gerçek veri laboratuvarı: Cinsiyet ve çalışma süresi",
+    "Bölüm sonu çözümlü problemler"
+   ],
+   "objectives": [
+    "çapraz tabloda araştırma sorusuna uygun satır, sütun veya toplam yüzdesini seçebilecek",
+    "uyum iyiliği, bağımsızlık ve homojenlik sorularını birbirinden ayırabilecek",
+    "bağımsızlık altında beklenen frekansları, hücre katkılarını ve düzeltilmiş standartlaştırılmış artıkları hesaplayabilecek",
+    "Pearson ki-kare testinin koşullarını değerlendirip gerektiğinde Fisher kesin testini seçebilecek",
+    "ilişkinin büyüklüğünü , Cramér V ve olasılık oranıyla özetleyebilecek",
+    "IBM SPSS Crosstabs ve Chi-Square çıktısını okuyup APA 7 biçiminde raporlayabileceksiniz"
+   ],
+   "exercises": 10
+  },
+  {
+   "n": 15,
+   "title": "İki Yönlü (Faktöriyel) Varyans Analizi",
+   "sections": [
+    "Neden iki faktör?",
+    "Model ve kareler toplamının ayrıştırılması",
+    "Dengesiz desenler ve Tip III kareler toplamı",
+    "Gerçek veri laboratuvarı: Cinsiyet ve annenin eğitimi",
+    "IBM SPSS ile iki yönlü ANOVA",
+    "Bölüm sonu çözümlü problemler"
+   ],
+   "objectives": [
+    "iki faktörlü bir desende ana etki ve etkileşim kavramlarını ayırt edebilecek",
+    "hücre ortalamaları tablosundan ve etkileşim grafiğinden olası etkileşimi okuyabilecek",
+    "iki yönlü ANOVA tablosundaki kareler toplamı, serbestlik derecesi ve F değerlerini yorumlayabilecek",
+    "dengesiz desenlerde Tip III kareler toplamının ve karıştırıcı ilişkinin anlamını açıklayabilecek",
+    "kısmi eta-kare ile etki büyüklüğünü ve post-hoc karşılaştırmalarla farkın yerini raporlayabilecek",
+    "IBM SPSS Univariate çıktısını okuyup APA 7 biçiminde raporlayabileceksiniz"
+   ],
+   "exercises": 9
+  },
+  {
+   "n": 16,
+   "title": "Çoklu Doğrusal Regresyon",
+   "sections": [
+    "Neden birden fazla yordayıcı?",
+    "Model",
+    "Gerçek veri laboratuvarı: High School and Beyond",
+    "Çoklu doğrusal bağlantı",
+    "Artımlı F testi: Yeni değişken katkı yapıyor mu?",
+    "Kategorik yordayıcılar: Kukla değişkenler",
+    "Etkileşim terimi",
+    "Varsayımlar ve artık çözümlemesi",
+    "IBM SPSS ile çoklu regresyon",
+    "Bölüm sonu çözümlü problemler"
+   ],
+   "objectives": [
+    "basit regresyondan çoklu regresyona geçişin gerekçesini açıklayabilecek",
+    "kısmi regresyon katsayılarını “diğer yordayıcılar sabitken” yorumlayabilecek",
+    "R^2, düzeltilmiş R^2, genel F testi ve katsayı t testlerini ayırt edebilecek",
+    "standartlaştırılmış katsayıları, çoklu doğrusal bağlantıyı (VIF) ve artımlı F testini değerlendirebilecek",
+    "kategorik yordayıcıları kukla değişkenlerle modele katabilecek ve etkileşim terimini yorumlayabilecek",
+    "artık çözümlemesiyle model varsayımlarını denetleyip IBM SPSS çıktısını APA 7 biçiminde raporlayabileceksiniz"
+   ],
+   "exercises": 10
+  },
+  {
+   "n": 17,
+   "title": "Bootstrap ve Rastgeleleştirme Yöntemleri",
+   "sections": [
+    "Neden yeniden örnekleme?",
+    "Bootstrap'in mantığı",
+    "Ortalama için bootstrap: Klasik yöntemle karşılaştırma",
+    "Medyan için bootstrap: Kesikli istatistiklerin tuzağı",
+    "Korelasyon için bootstrap",
+    "Bootstrap güven aralığı türleri",
+    "Permütasyon (rastgeleleştirme) testi",
+    "IBM SPSS'te bootstrap",
+    "Bölüm sonu çözümlü problemler"
+   ],
+   "objectives": [
+    "örnekleme dağılımını yeniden örneklemeyle yaklaşık olarak elde etmenin mantığını açıklayabilecek",
+    "bootstrap standart hatası ve yüzdelik bootstrap güven aralığı hesaplayıp yorumlayabilecek",
+    "ortalama, medyan ve korelasyon için bootstrap sonuçlarını klasik yöntemlerle karşılaştırabilecek",
+    "permütasyon (rastgeleleştirme) testinin sıfır hipotezini ve p değerini açıklayabilecek",
+    "bootstrap'in sınırlılıklarını (küçük örneklem, kesikli istatistikler, bağımlı veri) tanıyabilecek",
+    "IBM SPSS Bootstrap seçeneğini ve R kodunu kullanıp sonuçları raporlayabileceksiniz"
+   ],
+   "exercises": 9
+  }
+ ]
+}

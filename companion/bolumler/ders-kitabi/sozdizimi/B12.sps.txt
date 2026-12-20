@@ -1,0 +1,17 @@
+* Encoding: UTF-8.
+* İstatistik — Ders Kitabı, Bölüm 12: Basit Doğrusal Regresyon.
+* Kitaptaki IBM SPSS sözdizimi blokları, kitaptaki sırayla.
+* Önce B01 ile veri açılmalıdır (DATASET NAME StudentMath); veri dosyaları ../veri klasöründedir.
+
+* ---- B12: G3 $\sim$ G1 ----.
+REGRESSION
+ /STATISTICS COEFF OUTS CI(95) R ANOVA
+ /DEPENDENT G3
+ /METHOD=ENTER G1
+ /SCATTERPLOT=(*ZRESID ,*ZPRED)
+ /RESIDUALS NORMPROB(ZRESID)
+ /SAVE PRED ZRESID COOK LEVER MCIN ICIN.
+* Duyarlılık: G3 = 0 kayıtları hariç.
+TEMPORARY.
+SELECT IF (G3 > 0).
+REGRESSION /STATISTICS COEFF CI(95) R ANOVA /DEPENDENT G3 /METHOD=ENTER G1.

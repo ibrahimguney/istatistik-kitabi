@@ -1,0 +1,17 @@
+* Encoding: UTF-8.
+* İstatistik — Ders Kitabı, Bölüm 11: Korelasyon: İlişkinin Yönü ve Büyüklüğü.
+* Kitaptaki IBM SPSS sözdizimi blokları, kitaptaki sırayla.
+* Önce B01 ile veri açılmalıdır (DATASET NAME StudentMath); veri dosyaları ../veri klasöründedir.
+
+* ---- Kısmi korelasyon ----.
+PARTIAL CORR /VARIABLES=G1 G2 BY Fedu Medu
+ /SIGNIFICANCE=TWOTAIL /MISSING=LISTWISE.
+AUTORECODE VARIABLES=sex /INTO sex_n.
+PARTIAL CORR /VARIABLES=studytime G3 BY sex_n
+ /SIGNIFICANCE=TWOTAIL /MISSING=LISTWISE.
+
+* ---- B11: korelasyonlar ----.
+CORRELATIONS /VARIABLES=G1 G2 G3 absences
+ /PRINT=TWOTAIL NOSIG /CI CILEVEL(95) /MISSING=PAIRWISE.
+NONPAR CORR /VARIABLES=G1 G2 G3 absences studytime failures
+ /PRINT=SPEARMAN TWOTAIL NOSIG /MISSING=PAIRWISE.

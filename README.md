@@ -2,7 +2,7 @@
 
 ## Öğrenci çalışma alanı
 
-[Bölümler, ders rotaları ve uygulama dosyaları](https://ibrahimguney.github.io/istatistik-kitabi/) · [Siteyi güncelleme rehberi](web/README.md)
+[Ders kitabının 17 bölümü, ekler ve uygulama dosyaları](https://ibrahimguney.github.io/istatistik-kitabi/) · [Önceki 20 bölümlük düzen](https://ibrahimguney.github.io/istatistik-kitabi/onceki-duzen.html) · [Siteyi güncelleme rehberi](web/README.md)
 
 
 ## Veri Okuryazarlığından İstatistiksel Çıkarıma
