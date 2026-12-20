@@ -13,6 +13,7 @@ R kodları bölüm bölüm, kitapta kullanılan veri dosyalarıyla birlikte.
     (Bölüm 13, 14 ve 16'daki SPSS çıktıları ve ekran görüntüleri). Kaynak: UCLA Statistical
     Methods and Data Analytics, https://stats.oarc.ucla.edu/
   - `PlantGrowth.csv`: Dobson (1983) bitki büyümesi deneyi (Bölüm 10).
+  - `b04.csv`: Bölüm 5'teki 2000 tekrarlı örnekleme benzetimi (G3'ten yerine koyarak 5 ve 30 çekimin ortalamaları).
   - `veri-sozlugu.csv`: hsb2 değişkenleri ve dosya açıklamaları.
 - `sozdizimi/` — `B01.sps.txt` … `B17.sps.txt`: kitaptaki SPSS sözdizimi, kitaptaki sırayla.
   Uzantıyı `.sps` yapın; çalışma dizinini `veri/` klasörü olarak ayarlayın.
