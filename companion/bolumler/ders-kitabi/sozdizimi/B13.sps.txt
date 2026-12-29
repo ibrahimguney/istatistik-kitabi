@@ -4,6 +4,8 @@
 * Önce B01 ile veri açılmalıdır (DATASET NAME StudentMath); veri dosyaları ../veri klasöründedir.
 
 * ---- B13: parametrik olmayan testler ----.
+DATASET ACTIVATE StudentMath.
+* school_n değişkeni B09 kodunda oluşturulmuştur.
 NPTESTS /INDEPENDENT TEST (G3) GROUP (school_n) MANN_WHITNEY.
 NPTESTS /RELATED TEST (G1 G2) WILCOXON.
 NPTESTS /INDEPENDENT TEST (G3) GROUP (studytime) KRUSKAL_WALLIS(COMPARE=PAIRWISE).

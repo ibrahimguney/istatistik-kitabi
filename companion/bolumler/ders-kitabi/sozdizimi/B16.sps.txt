@@ -4,6 +4,8 @@
 * Önce B01 ile veri açılmalıdır (DATASET NAME StudentMath); veri dosyaları ../veri klasöründedir.
 
 * ---- B16: hiyerarşik çoklu regresyon (hsb2) ----.
+GET FILE='hsb2.sav'.
+DATASET NAME Hsb2 WINDOW=FRONT.
 REGRESSION
  /DESCRIPTIVES MEAN STDDEV CORR
  /STATISTICS COEFF OUTS CI(95) R ANOVA COLLIN TOL CHANGE
@@ -15,3 +17,5 @@ REGRESSION
  /SAVE COOK ZRESID.
 RECODE prog (2=1) (ELSE=0) INTO akademik.
 RECODE prog (3=1) (ELSE=0) INTO mesleki.
+REGRESSION /STATISTICS COEFF CI(95) R ANOVA /DEPENDENT math
+ /METHOD=ENTER read write science female akademik mesleki.

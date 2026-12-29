@@ -4,6 +4,7 @@
 * Önce B01 ile veri açılmalıdır (DATASET NAME StudentMath); veri dosyaları ../veri klasöründedir.
 
 * ---- Özetlerden $t$ aralığı ----.
+SET DECIMAL=DOT.
 DATA LIST FREE /n ortalama stdsapma.
 BEGIN DATA
 120 43.6 9.8
