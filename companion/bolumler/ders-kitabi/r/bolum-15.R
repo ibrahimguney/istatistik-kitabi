@@ -10,3 +10,4 @@ m <- aov(G3 ~ factor(sex) * factor(Medu), data = d)
 Anova(m, type = 3)
 interaction.plot(d$Medu, d$sex, d$G3)
 TukeyHSD(aov(G3 ~ factor(pmax(Medu, 1)), data = d))
+options(contrasts = c("contr.treatment", "contr.poly"))  # varsayılana dön

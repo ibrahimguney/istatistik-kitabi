@@ -4,6 +4,7 @@
 * Önce B01 ile veri açılmalıdır (DATASET NAME StudentMath); veri dosyaları ../veri klasöründedir.
 
 * ---- B12: G3 $\sim$ G1 ----.
+DATASET ACTIVATE StudentMath.
 REGRESSION
  /STATISTICS COEFF OUTS CI(95) R ANOVA
  /DEPENDENT G3

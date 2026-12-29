@@ -4,6 +4,7 @@
 * Önce B01 ile veri açılmalıdır (DATASET NAME StudentMath); veri dosyaları ../veri klasöründedir.
 
 * ---- B17: bootstrap ile bağımsız örneklem t testi ----.
+DATASET ACTIVATE StudentMath.
 SET RNG=MT MTINDEX=2026.
 BOOTSTRAP
  /SAMPLING METHOD=SIMPLE

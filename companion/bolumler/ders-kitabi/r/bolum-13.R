@@ -4,7 +4,7 @@
 # hsb2 <- read.csv("hsb2.csv")                   # High School and Beyond (200 öğrenci)
 
 # ---- R ----
-wilcox.test(G3 ~ school, data = d)                    # Mann-Whitney
+wilcox.test(G3 ~ school, data = d)       # W = 8956; diğer grup için U = 7098
 wilcox.test(d$G2, d$G1, paired = TRUE)                 # Wilcoxon
 kruskal.test(G3 ~ factor(studytime), data = d)
 oneway.test(G3 ~ factor(studytime), data = d)          # Welch ANOVA

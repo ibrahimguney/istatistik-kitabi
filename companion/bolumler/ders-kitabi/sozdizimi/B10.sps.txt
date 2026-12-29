@@ -4,6 +4,7 @@
 * Önce B01 ile veri açılmalıdır (DATASET NAME StudentMath); veri dosyaları ../veri klasöründedir.
 
 * ---- B10: PlantGrowth tek yönlü ANOVA ----.
+SET DECIMAL=DOT.
 GET DATA /TYPE=TXT
  /FILE='PlantGrowth.csv'
  /DELCASE=LINE /DELIMITERS="," /ARRANGEMENT=DELIMITED
@@ -24,6 +25,7 @@ ONEWAY weight BY group_n
  /MISSING ANALYSIS.
 
 * ---- Etki büyüklüklerini elle hesaplama ----.
+SET DECIMAL=DOT.
 DATA LIST FREE /ss_grup ss_toplam ms_hata k.
 BEGIN DATA
 3.76634 14.25843 .388596 3

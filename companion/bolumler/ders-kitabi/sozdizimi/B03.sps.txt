@@ -4,6 +4,7 @@
 * Önce B01 ile veri açılmalıdır (DATASET NAME StudentMath); veri dosyaları ../veri klasöründedir.
 
 * ---- Sınıflandırılmış veri: frekans ağırlığı ----.
+SET DECIMAL=DOT.
 DATA LIST LIST /orta (F4.1) frekans (F2.0).
 BEGIN DATA
 24.5 3
@@ -21,7 +22,8 @@ WEIGHT OFF.
 * ---- B03: G3 ve devamsızlığın betimlenmesi ----.
 DATASET ACTIVATE StudentMath.
 FREQUENCIES VARIABLES=G3 absences
- /STATISTICS=MEAN MEDIAN STDDEV QUARTILES MINIMUM MAXIMUM
+ /STATISTICS=MEAN MEDIAN STDDEV MINIMUM MAXIMUM
+ /NTILES=4
  /HISTOGRAM NORMAL
  /ORDER=ANALYSIS.
 EXAMINE VARIABLES=G3 absences

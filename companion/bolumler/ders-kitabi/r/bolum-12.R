@@ -10,3 +10,4 @@ predict(m, data.frame(G1 = 10), interval = "confidence")
 predict(m, data.frame(G1 = 10), interval = "prediction")
 plot(fitted(m), rstandard(m))                 # artık grafiği
 m0 <- lm(G3 ~ G1, data = subset(d, G3 > 0))   # duyarlılık
+summary(m0); confint(m0)
