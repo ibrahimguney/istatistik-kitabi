@@ -1,5 +1,5 @@
 * Encoding: UTF-8.
-* İstatistik — Ders Kitabı, Bölüm 13: Bütünleştirici PDR Veri Analizi ve Bilimsel Raporlama.
+* İstatistik — Ders Kitabı, Bölüm 13: Bütünleştirici Veri Analizi ve Bilimsel Raporlama.
 * Kitaptaki IBM SPSS sözdizimi blokları, kitaptaki sırayla.
 * Önce B01 ile veri açılmalıdır (DATASET NAME StudentMath); veri dosyaları ../veri klasöründedir.
 

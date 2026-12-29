@@ -1,5 +1,14 @@
 # Değişiklik günlüğü
 
+## 1.2.0 — 29 Aralık 2026 (genel vakalar)
+
+- *İstatistik — Ders Kitabı*nda bölüm açılışlarındaki "PDR vakası" kısımları
+  farklı alanlardan (ulaşım, sağlık, işletme, tarım, kamu, eğitim) "Vaka"
+  kısımlarıyla değiştirildi; vakası olmayan altı bölüme yeni vaka eklendi.
+- `kitap/b01` … `kitap/b17` sayfalarındaki başlıklar ve öğrenme çıktıları yeni
+  sürüme göre güncellendi. Sayfa adresleri ve karekodlar değişmedi.
+- 13. bölümün yeni adı: *Bütünleştirici Veri Analizi ve Bilimsel Raporlama*.
+
 ## 1.1.0 — 20 Aralık 2026 (öğrenci portalı)
 
 - Portalın ana sayfası *İstatistik — Ders Kitabı*nın 17 bölümlük düzenine

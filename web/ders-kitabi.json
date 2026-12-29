@@ -11,7 +11,7 @@
    "n": 1,
    "title": "İstatistiksel Düşünme, Veri ve Araştırma Süreci",
    "sections": [
-    "PDR vakası: Üniversiteye uyum programı",
+    "Vaka: Üniversiteye uyum programı",
     "İstatistik neden yalnızca hesaplama değildir?",
     "Araştırma probleminden araştırma sorusuna",
     "Temel kavramlar",
@@ -26,7 +26,7 @@
     "Bölüm sonu çözümlü problemler"
    ],
    "objectives": [
-    "bir PDR problemini betimsel, karşılaştırmalı, ilişkisel veya yordayıcı bir araştırma sorusuna dönüştürmek",
+    "bir araştırma problemini betimsel, karşılaştırmalı, ilişkisel veya yordayıcı bir araştırma sorusuna dönüştürmek",
     "yapı, değişken ve işlemsel tanım arasındaki ilişkiyi açıklamak",
     "evren, örneklem, analiz birimi, parametre ve istatistiği bir örnek üzerinde ayırt etmek",
     "araştırma tasarımının veri toplama ve yorumlama üzerindeki etkisini açıklamak",
@@ -38,6 +38,7 @@
    "n": 2,
    "title": "Ölçme Düzeyleri, Veri Türleri ve Örnekleme",
    "sections": [
+    "Vaka: Belediyenin internet anketi kimi temsil eder?",
     "Değişken türleri ve ölçme düzeyleri",
     "Örnekleme çerçevesi ve kapsam hatası",
     "Olasılıklı örnekleme yöntemleri",
@@ -62,14 +63,14 @@
    "n": 3,
    "title": "Verilerin Grafiksel ve Sayısal Betimlenmesi",
    "sections": [
-    "PDR vakası: Akademik kaygı verisini ilk kez görmek",
+    "Vaka: Kampüse ulaşım süresini ilk kez görmek",
     "Önce veri yapısını tanımak",
     "Frekans, oran ve yüzde",
     "Merkezi eğilim ölçüleri",
     "Yayılım ölçüleri",
     "Sınıflandırılmış verilerde yer ve yayılma ölçüleri",
     "Dağılım biçimi ve aykırı değerler",
-    "Adım adım çözümlü PDR örneği",
+    "Adım adım çözümlü örnek",
     "SPSS ile uygulama adımları",
     "Yanıltıcı grafiklerden kaçınma",
     "Bilimsel raporlama örneği",
@@ -90,7 +91,7 @@
    "n": 4,
    "title": "Normal Dağılım, Standart Puanlar ve Olasılık",
    "sections": [
-    "PDR vakası: Farklı ölçeklerdeki puanları karşılaştırmak",
+    "Vaka: Hangi sınavda daha başarılı?",
     "Olasılığın istatistiksel çıkarımdaki rolü",
     "Normal dağılım",
     "Normal eğri altında olasılık",
@@ -113,6 +114,7 @@
    "n": 5,
    "title": "Örnekleme Değişkenliği, Dağılımlar ve Standart Hata",
    "sections": [
+    "Vaka: Aynı hafta yapılan iki anket neden farklı?",
     "Örnekleme değişkenliği",
     "İstatistik ve örnekleme dağılımı",
     "Tam sayımlı çözümlü örnek",
@@ -138,7 +140,7 @@
    "n": 6,
    "title": "Nokta Tahmini, Güven Aralıkları ve Belirsizlik",
    "sections": [
-    "PDR vakası: Yalnızlık düzeyi ne kadar hassas tahmin edildi?",
+    "Vaka: Ortalama ulaşım süresi ne kadar hassas tahmin edildi?",
     "Parametre, tahmin edici ve tahmin",
     "Sık kullanılan nokta tahminleri",
     "Nokta tahmininden aralık tahminine",
@@ -172,7 +174,7 @@
    "n": 7,
    "title": "Hipotez Testlerinin Mantığı ve Hata Türleri",
    "sections": [
-    "PDR vakası: Danışmanlık programı işe yarıyor mu?",
+    "Vaka: Yürüyüş programı işe yarıyor mu?",
     "Araştırma sorusundan sınanabilir hipoteze",
     "Hipotez testinin mantığı",
     "Test istatistiği ve p-değeri",
@@ -187,7 +189,7 @@
     "araştırma sorusunu hedef parametre üzerinden sıfır ve alternatif hipoteze dönüştürmek",
     "test istatistiğini ve p-değerini doğru biçimde tanımlamak ve yaygın yanlış yorumları düzeltmek",
     "anlamlılık düzeyi, istatistiksel karar ve bilimsel yorum arasındaki farkı açıklamak",
-    "Tip I ve Tip II hatayı PDR bağlamında yorumlamak ve test gücüyle ilişkilendirmek",
+    "Tip I ve Tip II hatayı araştırma bağlamında yorumlamak ve test gücüyle ilişkilendirmek",
     "tek ve çift yönlü test seçimini araştırma planına göre gerekçelendirmek",
     "güven aralığı ile hipotez testi arasındaki ilişkiyi kullanmak"
    ],
@@ -197,6 +199,7 @@
    "n": 8,
    "title": "Etki Büyüklüğü, Güven Aralığı ve p-Değerini Birlikte Yorumlamak",
    "sections": [
+    "Vaka: Anlamlı ama önemli mi?",
     "Etki büyüklüğü",
     "İstatistiksel anlamlılık ve uygulamalı önem",
     "Çoklu test sorunu",
@@ -213,7 +216,7 @@
     "ham fark ve standartlaştırılmış etki büyüklüğünü hesaplamak ve bağlam içinde yorumlamak",
     "tahmin, güven aralığı ve p-değerini birlikte değerlendirmek",
     "çoklu test ve seçici raporlama risklerini tanımak; Bonferroni, Holm ve yanlış keşif oranı düzeltmelerini uygulamak",
-    "bir PDR bulgusunu belirsizliği ve yorum sınırlarıyla APA 7 standardında raporlamak"
+    "bir araştırma bulgusunu belirsizliği ve yorum sınırlarıyla APA 7 standardında raporlamak"
    ],
    "exercises": 8
   },
@@ -221,7 +224,7 @@
    "n": 9,
    "title": "Ortalamaların Karşılaştırılması: t Testleri",
    "sections": [
-    "PDR vakası: Üç farklı ortalama sorusu",
+    "Vaka: Hastanede üç bekleme süresi sorusu",
     "t testlerinin ortak mantığı",
     "Tek örneklem t testi",
     "Bağımsız örneklem t testi",
@@ -255,7 +258,7 @@
    "n": 10,
    "title": "Varyans Analizi ve Grup Karşılaştırmaları",
    "sections": [
-    "PDR vakası: Üç destek programını karşılaştırmak",
+    "Vaka: Üç teslimat yöntemini karşılaştırmak",
     "Neden çok sayıda t testi yerine ANOVA?",
     "Tek yönlü ANOVA modeli",
     "Değişkenliğin ayrıştırılması",
@@ -291,11 +294,11 @@
    "n": 11,
    "title": "Korelasyon: İlişkinin Yönü ve Büyüklüğü",
    "sections": [
-    "PDR vakası: Uyku süresi ve akademik kaygı",
+    "Vaka: Uyku süresi ve sınav stresi",
     "İlk adım: Saçılım grafiği",
     "Kovaryanstan korelasyona",
     "Pearson korelasyonunun özellikleri",
-    "Adım adım PDR örneği",
+    "Adım adım çözümlü örnek",
     "Korelasyon büyüklüğünü yorumlamak",
     "Açıklanan varyans ve yanlış yorumlar",
     "Spearman sıra korelasyonu",
@@ -329,7 +332,7 @@
    "n": 12,
    "title": "Basit Doğrusal Regresyon",
    "sections": [
-    "PDR vakası: Uyku süresinden kaygı puanını yordamak",
+    "Vaka: Uyku süresinden stres puanını yordamak",
     "İlişkiden doğrusal modele",
     "Kesme ve eğim katsayısını yorumlamak",
     "En küçük kareler doğrusu",
@@ -367,9 +370,9 @@
   },
   {
    "n": 13,
-   "title": "Bütünleştirici PDR Veri Analizi ve Bilimsel Raporlama",
+   "title": "Bütünleştirici Veri Analizi ve Bilimsel Raporlama",
    "sections": [
-    "PDR vakası: Analizden gerekçeli rapora",
+    "Vaka: Analizden gerekçeli rapora",
     "Araştırma sorusu ve yöntem seçimi",
     "Varsayımlar ve veri denetimi",
     "Parametrik olmayan alternatiflere giriş",
@@ -394,7 +397,7 @@
    "n": 14,
    "title": "Kategorik Veriler ve Ki-Kare Testleri",
    "sections": [
-    "PDR vakası: Çalışma alışkanlığı cinsiyete göre değişiyor mu?",
+    "Vaka: Çalışma alışkanlığı cinsiyete göre değişiyor mu?",
     "Kategorik veriyi özetlemek",
     "Ki-kare test ailesinde doğru soruyu seçmek",
     "Uyum iyiliği testi",
@@ -411,7 +414,7 @@
     "uyum iyiliği, bağımsızlık ve homojenlik sorularını birbirinden ayırabilecek",
     "bağımsızlık altında beklenen frekansları, hücre katkılarını ve düzeltilmiş standartlaştırılmış artıkları hesaplayabilecek",
     "Pearson ki-kare testinin koşullarını değerlendirip gerektiğinde Fisher kesin testini seçebilecek",
-    "ilişkinin büyüklüğünü , Cramér V ve olasılık oranıyla özetleyebilecek",
+    "ilişkinin büyüklüğünü φ, Cramér V ve olasılık oranıyla özetleyebilecek",
     "IBM SPSS Crosstabs ve Chi-Square çıktısını okuyup APA 7 biçiminde raporlayabileceksiniz"
    ],
    "exercises": 10
@@ -420,6 +423,7 @@
    "n": 15,
    "title": "İki Yönlü (Faktöriyel) Varyans Analizi",
    "sections": [
+    "Vaka: Gübrenin etkisi sulamaya bağlı mı?",
     "Neden iki faktör?",
     "Model ve kareler toplamının ayrıştırılması",
     "Dengesiz desenler ve Tip III kareler toplamı",
@@ -441,6 +445,7 @@
    "n": 16,
    "title": "Çoklu Doğrusal Regresyon",
    "sections": [
+    "Vaka: Matematik puanını neler birlikte açıklar?",
     "Neden birden fazla yordayıcı?",
     "Model",
     "Gerçek veri laboratuvarı: High School and Beyond",
@@ -466,6 +471,7 @@
    "n": 17,
    "title": "Bootstrap ve Rastgeleleştirme Yöntemleri",
    "sections": [
+    "Vaka: Medyan gelirin belirsizliği nasıl bulunur?",
     "Neden yeniden örnekleme?",
     "Bootstrap'in mantığı",
     "Ortalama için bootstrap: Klasik yöntemle karşılaştırma",
