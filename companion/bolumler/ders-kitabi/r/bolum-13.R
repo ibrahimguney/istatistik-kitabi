@@ -1,4 +1,4 @@
-# İstatistik — Ders Kitabı, Bölüm 13: Bütünleştirici PDR Veri Analizi ve Bilimsel Raporlama
+# İstatistik — Ders Kitabı, Bölüm 13: Bütünleştirici Veri Analizi ve Bilimsel Raporlama
 # Kitaptaki R kodları, kitaptaki sırayla. Çalışma dizini: ../veri
 # d <- read.csv("student-mat.csv", sep = ";")   # Student Performance (matematik)
 # hsb2 <- read.csv("hsb2.csv")                   # High School and Beyond (200 öğrenci)
